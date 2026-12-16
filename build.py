@@ -104,7 +104,7 @@ START = f"""<br>
 Dienstag bis Freitag, 11 bis 15 Uhr<br>
 Samstag, 12 bis 18 Uhr<br>
 <br>
-Schönhauser Allee 56, 10437 Berlin (<a href="{escape(MAP)}">map</a>)<br>
+Schönhauser Allee 56 (<a href="{escape(MAP)}">map</a>)<br>
 <br>
 ig: <a href="{INSTAGRAM}">@olliesberlin</a><br>
 <br>
