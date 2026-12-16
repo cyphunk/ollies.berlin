@@ -21,6 +21,12 @@ html {
 .size-2 { --plus: 2pt; }
 .size-4 { --plus: 4pt; }
 
+/* wide phones. on a phone as wide as an iPhone 17 (402) or wider the normal size looks small,
+   so there all text is 4pt bigger. <html class="size-2 wide-4"> switches this on, and WIDE_PHONE in build.py
+   writes the class. narrower phones and computers (wider than 600) keep the normal size.
+   while try.js is in use it takes the class away and does the same itself, so that its menu shows the right size */
+@media (min-width: 402px) and (max-width: 600px) { .wide-4 { --plus: 4pt; } }
+
 /* the other font, playfair display.
    <html class="font-menu"> = only the first line. it is 4pt bigger there and its letters stand a little further apart.
    <html class="font-full"> = the same first line, and the rest of the text in playfair too, at 14px

@@ -25,6 +25,10 @@ FONT = ""
 # 4 = everything 4pt bigger.
 SIZE = 2
 
+# On phones as wide as an iPhone 17 or wider (402 to 600 wide) the text is this many pt bigger instead of SIZE.
+# 4 is the only other size the style knows (.wide-4 in site/style.css). 0 = the same size on every phone.
+WIDE_PHONE = 4
+
 # After a page has loaded, fetch the other pages in the background, so the next click is instant (site/prefetch.js).
 # False = leave it out.
 PREFETCH = True
@@ -244,7 +248,8 @@ def page(path, face, open_word, body, about="", style=""):
     fetching = f'\n<script src="{up}prefetch.js"></script>\n' if PREFETCH else ""
     # a page with an open picture in its list also loads scroll.js, which brings that picture into view on a phone
     scrolling = f'\n<script src="{up}scroll.js"></script>' if '<div class="pic">' in body else ""
-    classes = " ".join(c for c in [f"font-{FONT}" if FONT else "", f"size-{SIZE}" if SIZE else ""] if c)
+    classes = " ".join(c for c in [f"font-{FONT}" if FONT else "", f"size-{SIZE}" if SIZE else "",
+                                   f"wide-{WIDE_PHONE}" if WIDE_PHONE and WIDE_PHONE != SIZE else ""] if c)
     font = f' class="{classes}"' if classes else ""
     own = f"\n<style>{style}</style>" if style else ""
     html = f"""<!doctype html>

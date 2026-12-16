@@ -29,8 +29,11 @@
   var built = html.className;                                       // what build.py wrote into <html>
   var normalFont = (/font-(\w+)/.exec(built) || [0, 'plain'])[1];   // FONT in build.py
   var normalSize = (/size-(\d)/.exec(built) || [0, '0'])[1];        // SIZE in build.py
+  // WIDE_PHONE in build.py: on a wide phone the normal size is a bigger one. the same widths as in style.css
+  var wide = (/wide-(\d)/.exec(built) || [])[1];
+  if (wide && window.matchMedia && matchMedia('(min-width: 402px) and (max-width: 600px)').matches) normalSize = wide;
   var font = (/font=(\w+)/.exec(location.hash) || [])[1] || get('ollies_font_pick') || normalFont;
-  var size = (/size=(\d)/.exec(location.hash) || [])[1] || get('ollies_size_pick') || normalSize;
+  var size = (/size=(\d)/.exec(location.hash) || [])[1] || get('ollies_size_pick_2') || normalSize;
   if (font != 'full' && font != 'menu' && font != 'plain') font = normalFont;
   if (size != '0' && size != '2' && size != '4') size = normalSize;
 
@@ -57,7 +60,7 @@
 
   // only a real pick is kept, so a new normal font or size in build.py shows up
   function pickFont(name) { font = name; set('ollies_font_pick', font); showFont(); fontIntoLinks(); }
-  function pickSize(name) { size = name; set('ollies_size_pick', size); showFont(); fontIntoLinks(); }
+  function pickSize(name) { size = name; set('ollies_size_pick_2', size); showFont(); fontIntoLinks(); }
 
   // ---------------------------------------------------------------- picture
   // only the first page and wir have a <div class="pic choice">. '0' = none, '1' = img1, '2' = img2 ...
