@@ -26,8 +26,8 @@ FONT = ""
 SIZE = 2
 
 # On phones as wide as an iPhone 17 or wider (402 to 600 wide) the text is this many pt bigger instead of SIZE.
-# 4 is the only other size the style knows (.wide-4 in site/style.css). 0 = the same size on every phone.
-WIDE_PHONE = 4
+# The style knows 3 and 4 (.wide-3 and .wide-4 in site/style.css). 0 = the same size on every phone.
+WIDE_PHONE = 3
 
 # After a page has loaded, fetch the other pages in the background, so the next click is instant (site/prefetch.js).
 # False = leave it out.

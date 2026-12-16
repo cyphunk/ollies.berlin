@@ -3,7 +3,7 @@
 // A small menu at the bottom right of every page, only for trying things out:
 //
 //   font:  full, menu, plain   playfair display on the whole page, or in the first line only, or plain typewriter everywhere
-//   size:  +0, +2, +4          all text as it is, or 2pt bigger, or 4pt bigger
+//   size:  +0, +2, +3, +4      all text as it is, or 2pt, 3pt or 4pt bigger
 //   image: none, img1, img2    a picture for the first page and for wir
 //
 // What you pick is kept in the browser (localStorage), so it stays while you click from page to page.
@@ -23,7 +23,7 @@
 
   // ---------------------------------------------------------------- font and size
   // font: 'full' = playfair everywhere, 'menu' = playfair in the first line only, 'plain' = typewriter everywhere.
-  // size: '0' = as it is, '2' = all text 2pt bigger, '4' = 4pt bigger.
+  // size: '0' = as it is, '2' = all text 2pt bigger, '3' = 3pt bigger, '4' = 4pt bigger.
   // the looks themselves are in style.css (.font-full, .font-menu, .size-2, .size-4)
 
   var built = html.className;                                       // what build.py wrote into <html>
@@ -35,7 +35,7 @@
   var font = (/font=(\w+)/.exec(location.hash) || [])[1] || get('ollies_font_pick') || normalFont;
   var size = (/size=(\d)/.exec(location.hash) || [])[1] || get('ollies_size_pick_2') || normalSize;
   if (font != 'full' && font != 'menu' && font != 'plain') font = normalFont;
-  if (size != '0' && size != '2' && size != '4') size = normalSize;
+  if (size != '0' && size != '2' && size != '3' && size != '4') size = normalSize;
 
   function showFont() {
     html.className = (font == 'plain' ? '' : 'font-' + font) + (size == '0' ? '' : ' size-' + size);
@@ -117,6 +117,7 @@
     line(menu, 'size', [
       link('+0', size == '0', function () { pickSize('0'); }),
       link('+2', size == '2', function () { pickSize('2'); }),
+      link('+3', size == '3', function () { pickSize('3'); }),
       link('+4', size == '4', function () { pickSize('4'); })
     ]);
 
