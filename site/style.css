@@ -1,0 +1,98 @@
+/* style.css
+   the looks of every page of the site. every page loads this one file.
+   what only one page needs is not here: it is in a small <style> in that page
+   (only wir has one; build.py writes it).
+   build.py does not touch this file, so it can be changed here directly. */
+@font-face { font-family: "Playfair Display"; src: url(fonts/playfair-display.woff2) format("woff2"); }
+
+/* fonts and sizes in one place. everything is small, only the first line is big */
+html {
+  --font: "Courier New", Courier, monospace;
+  --plus: 0pt;                           /* added to every font size and line height. see "size" below */
+  --small: calc(12px + var(--plus));  --line: calc(21px + var(--plus));          /* all text, and its line height */
+  --big: calc(18px + var(--plus));    --bigline: calc(22px + var(--plus));       /* the first line */
+  --menufont: var(--font);  --menusmall: var(--small);
+  --space: calc((12px + var(--plus)) * 0.6);     /* one letter of the typewriter text. margins are counted in these */
+  background: #fdfcfa;
+}
+
+/* size. <html class="size-2"> makes all text 2pt bigger, <html class="size-4"> 4pt bigger.
+   line heights and margins grow with it. SIZE in build.py writes the class into <html>. try.js can swap it */
+.size-2 { --plus: 2pt; }
+.size-4 { --plus: 4pt; }
+
+/* the other font, playfair display.
+   <html class="font-menu"> = only the first line. it is 4pt bigger there and its letters stand a little further apart.
+   <html class="font-full"> = the same first line, and the rest of the text in playfair too, at 14px
+   (playfair looks smaller than the typewriter font). line height and margins stay as they are.
+   FONT in build.py writes one of these classes into <html>. try.js can swap it */
+.font-full, .font-menu {
+  --play: "Playfair Display", Didot, "Bodoni MT", Georgia, serif;
+  --menufont: var(--play);  --menusmall: calc(12px + 4pt + var(--plus));
+  --big: calc(18px + 4pt + var(--plus));  --bigline: calc(22px + 4pt + var(--plus));
+}
+.font-full { --font: var(--play);  --small: calc(14px + var(--plus)); }
+.font-full nav, .font-full i, .font-menu nav, .font-menu i { letter-spacing: 0.04em; }
+
+/* the whole page starts two spaces in from the left edge */
+body { margin: 0 0 0 calc(2 * var(--space)); color: #161514; font: var(--small)/var(--line) var(--font); }
+
+a { color: #161514; }
+img { max-width: 100%; height: auto; border: 0; display: block; }
+
+/* the first line.
+   <i> is an invisible spacer. it keeps the room of the words it holds, in the size of the first line */
+nav, i { font: var(--big)/var(--bigline) var(--menufont); }
+nav { white-space: nowrap; }
+i { visibility: hidden; white-space: pre; }
+
+/* the open word in the first line: small, at the top */
+.on { position: relative; display: inline-block; }
+.on a { position: absolute; left: 0; top: 2px; font-size: var(--menusmall); line-height: var(--menusmall); }
+
+/* under the first line: spacer on the left, the small list or the text next to it */
+.row { display: flex; margin-top: 10px; }
+.row > div { flex: 1; min-width: 0; }
+
+/* the small list. links are crossed out, the open one is plain.
+   it lies on top of the picture, so long lines run over it */
+.sub { position: relative; z-index: 1; white-space: nowrap; }
+.sub a { text-decoration: underline line-through; }
+/* every line of text has the page colour behind it, so it stays readable on a picture */
+.sub a, .sub u, .note span, .back { background: #fdfcfa; }
+/* the line under the open item stays on one line, and only wraps when the window is too narrow for it */
+.note { display: inline-block; max-width: 100%; white-space: normal; vertical-align: top; }
+
+/* a picture sits simply in the middle of the window, and the text lies on top of it.
+   as in the old script.js: never higher than the window less 100px, so 50px stay free above and below */
+.pic { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1; }
+.pic img { max-width: min(640px, 100vw); max-height: min(640px, calc(100vh - 100px)); }
+
+/* on a phone a list is different. long lines wrap, and the picture opens inside the list:
+   it starts right under the name of the open item, and the description lies on top of it.
+   the rest of the list goes on under the picture.
+   the picture is not lined up with the list: like on a computer it has some room around it,
+   four spaces left and right (twice the page's own left edge) and one line below */
+@media (max-width: 600px) {
+  .sub { white-space: normal; }
+  .pic { position: static; transform: none; z-index: auto; width: calc(100vw - 8 * var(--space));
+         margin: 0 0 var(--line) calc(100% - 100vw + 4 * var(--space)); }
+  .over { position: absolute; z-index: 1; }
+  /* never higher than 70% of the screen, so what follows is always in view.
+     a picture that would be higher is made smaller as a whole and sits in the middle */
+  .pic img { width: auto; max-width: 100%; max-height: 70vh; max-height: 70svh; margin: 0 auto; }
+  .pic:not(.mid) + br { display: none; }
+  /* scroll.js brings the open picture into view. this keeps two lines free under it,
+     so the next line of the list shows too */
+  .pic img { scroll-margin-bottom: calc(2 * var(--line)); }
+  /* a picture marked "mid" does not open inside a list. on a phone too it stays in the middle of the screen,
+     behind the text, with four spaces free left and right. the list is not pushed down.
+     the first page and the <3 pages use it */
+  .mid { position: fixed; transform: translate(-50%, -50%); z-index: -1; width: auto; margin: 0; }
+  .mid img { max-width: calc(100vw - 8 * var(--space)); max-height: calc(100svh - 100px); }
+  /* three empty lines at the end of the page, so the last link does not sit on the bottom edge of the screen */
+  body { padding-bottom: calc(3 * var(--line)); }
+}
+
+/* longer text: same size and line height as the lists, it just wraps */
+.text { max-width: 42em; padding-right: calc(2 * var(--space)); }

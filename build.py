@@ -1,0 +1,409 @@
+#!/usr/bin/env python3
+# Writes the plain HTML pages of the Ollie's site into ./site
+# Run:  python3 build.py
+# Change the menu, the names or the texts below, run it again, upload ./site.
+# It writes the .html files and prefetch.js. Pictures, fonts, style.css, scroll.js and try.js are left alone.
+# The looks are in site/style.css. Only wir carries a few extra lines of style of its own.
+
+import os
+from html import escape
+from urllib.parse import quote
+
+SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
+
+# The small menu at the bottom right for trying fonts and pictures (site/try.js).
+# False = it is left out of every page, and every page shows what is set below.
+TRY = True
+
+# The font a visitor sees.
+# ""     = typewriter everywhere ("plain" in the try-menu)
+# "menu" = playfair display in the first line, typewriter for everything else
+# "full" = playfair display everywhere
+FONT = ""
+
+# The size of all text. 0 = the first, smaller size, 2 = everything 2pt bigger (what a visitor sees),
+# 4 = everything 4pt bigger.
+SIZE = 2
+
+# After a page has loaded, fetch the other pages in the background, so the next click is instant (site/prefetch.js).
+# False = leave it out.
+PREFETCH = True
+
+# ---------------------------------------------------------------- content
+
+MAP = "https://www.google.com/maps/search/?api=1&query=Sch%C3%B6nhauser+Allee+56%2C+10437+Berlin"
+INSTAGRAM = "https://instagram.com/olliesberlin"
+EMAIL = "amiras.kitchen.adm@gmail.com"
+
+# Pictures for the first page and for wir. They sit in the middle of the window, like the food pictures.
+# PICS:  the files to choose from, in the page's folder. In the try-menu they are img1, img2, ...
+# SHOWN: the one a visitor sees. "" = no picture.
+# PHONE: a picture can have a second file that phones show instead (same folder).
+#        ollie.png has a lot of empty space above the dog, which keeps the dog small and low on a computer.
+#        on a phone the picture comes under the text, so there the same drawing without the empty space is used.
+PHONE = {"ollie.png": "ollie_phone.png"}
+START_PICS = ["innen.jpg"]
+START_SHOWN = ""
+WIR_PICS = ["ollie.png", "sofa.jpg"]
+WIR_SHOWN = "ollie.png"
+
+# file name, name in the list, description (may be empty), has a photo, face in the tab title
+# a line with an empty file name starts a new group. the word is not shown: there is just an empty line
+KARTE = [
+    ("", "sandwiches", "", False, ""),
+    ("rinderbacken", "rinderbacken",
+     "Miso-Selleriepüree, Zwiebel-Bacon-Ragout, eingelegte Chili, Röstzwiebeln, Rucola", True, "^__^"),
+    ("schweinenacken", "schweinenacken",
+     "Honig-Senf-Parmesan-Mayo, Kohlrabi-Coleslaw, Salsa Verde, hausgemachte Sriracha, geriebener Parmesan", True, "^(oo)^"),
+    ("backfisch", "backfisch",
+     "Sauce Tartare, eingelegte Chili, Kräutersalat, Pommes, geröstete Zwiebeln", True, "><(°>"),
+    ("veganes_cheesesteak", "veganes_cheesesteak",
+     "geröstete Cashew-Creme, Tofu, Rucola, Zwiebeln auf 3 Arten: karamellisiert, eingelegt und knusprig", True, "^o^"),
+    ("", "beilagen", "", False, ""),
+    ("haehnchenkroketten", "hähnchenkroketten",
+     "Sesam-Chili-Mayo, Limettenabrieb", True, "(°>"),
+    ("rosenkohl", "rosenkohl",
+     "Aioli mit frittierten Kapern, Zitronenspalte (vegan)", True, "(@)"),
+    ("kartoffelgratin", "kartoffelgratin",
+     "Cacio-e-Pepe-Mayo, Parmesan, Zitronenabrieb (vegan möglich)", True, "^.^"),
+    ("hausgemachte_pickles", "hausgemachte_pickles",
+     "", True, ">_<"),
+    ("", "nachspeise", "", False, ""),
+    ("layali_beirut", "layali_beirut",
+     "Mastix-Grießpudding, Schlagsahne, Geraniensirup, Pistazien", True, "@}->--"),
+]
+
+# file name, name in the list, where the picture links to (may be empty), line shown under the open name
+HERZ = [
+    ("rabia_salfiti", "rabia salfiti", "https://rabiasalfiti.com/",
+     "für das eigens angefertigte Holzdruck-Bild"),
+    ("dahlia_barakat", "dahlia barakat", "https://instagram.com/dahlias.cloud",
+     "für den Druck auf Hanf aus einem Projekt, das die Arbeit und den Kampf von Bäuerinnen und Bauern im Südlibanon archiviert"),
+]
+
+# the text of the wir page. one entry per paragraph. an empty line stands between them on the page
+WIR = [
+    "Für Ollie's haben wir uns eigene Sandwiches und Beilagen ausgedacht. In der Küche ist alles selbst "
+    "gemacht. Die Mayonnaise, die Sauce, bis hin zum Fond. Ein Teil der Karte wechselt mit der "
+    "Saison. Die Sandwiches gibt es mit Fleisch, mit Fisch und genauso ernst gemeint vegan, und "
+    "von der Schale bis zum Knochen werfen wir nichts weg.",
+
+    "Das kennt Amjad Issawy, Mitgründer und Koch, von zu Hause in Nazareth. Seine Familie geht dort "
+    "seit Generationen jagen und sammelt wilde Kräuter. Er und seine Brüder sind in der Küche "
+    "ihrer Mutter groß geworden, einer Konditorin. Später hat er sieben Jahre in gehobenen "
+    "Restaurants in Belgien, Irland und London gekocht. Jetzt kocht er in Prenzlauer Berg. "
+    "Ach ja, Ollie ist seine Hündin.",
+
+    "Gegründet hat er Ollie's zusammen mit Nathan Fain. Der Anstoß, "
+    "miteinander etwas anzufangen, kam von Nathan, der seit zwanzig Jahren in Berlin lebt "
+    "und immer wieder Demoplakate gemalt hat. Als die Nachrichten zuletzt kaum noch auszuhalten waren, wollte "
+    "er etwas aufbauen, das bleibt. Mit Amjad wurde daraus eine Küche, aus der richtig gutes Essen kommt.",
+]
+
+START = f"""<br>
+Dienstag bis Freitag, 11 bis 15 Uhr<br>
+Samstag, 12 bis 18 Uhr<br>
+<br>
+Schönhauser Allee 56, 10437 Berlin (<a href="{escape(MAP)}">map</a>)<br>
+<br>
+ig: <a href="{INSTAGRAM}">@olliesberlin</a><br>
+<br>
+<a href="impressum/">impressum</a>"""
+
+IMPRESSUM = """<div class="text">
+Impressum<br>
+<br>
+Amira's Kitchen GmbH<br>
+Schönhauser Allee 56, 10437 Berlin<br>
+<br>
+Geschäftsführer: Nathan Fain<br>
+Handelsregister: Amtsgericht Charlottenburg, HRB 282967 B<br>
+USt-IdNr.: DE460444103<br>
+<br>
+E-Mail: <a href="mailto:amiras.kitchen.adm@gmail.com">amiras.kitchen.adm@gmail.com</a><br>
+Telefon: <a href="tel:+4915228967699">+49 1522 8967699</a><br>
+<br>
+Datenschutz<br>
+Diese Seite setzt keine Cookies und lädt nichts von anderen Servern.
+Beim Aufruf verarbeitet der Server technische Daten wie IP-Adresse, Zeitpunkt und aufgerufene
+Seite, damit die Seite ausgeliefert werden kann (Art. 6 Abs. 1 lit. f DSGVO). Die Links zur
+Karte und zu Instagram führen zu anderen Anbietern, dort gelten deren eigene Regeln.
+Verantwortlich ist die Amira's Kitchen GmbH, Anschrift und Kontakt wie oben.
+</div>
+"""
+
+# ---------------------------------------------------------------- style
+
+# UP is replaced by the way back to the top folder ("" or "../")
+# The looks of the site are in site/style.css, which every page loads.
+# Only what a single page needs is written into that page, in a small <style>:
+
+# wir. it has a lot of text, so its picture is a bit smaller and sits low:
+# at most 60% of the window height, standing on the same bottom line as the other pictures.
+# on a phone the text starts at the left edge, and the picture comes under the text
+# but starts 3 lines before the text ends. the text lies on top of it.
+# 60vh and 3 are the numbers to change
+WIR_STYLE = """
+.pic { top: auto; bottom: max(50px, calc(50% - 320px)); transform: translateX(-50%); }
+.pic img { max-height: min(640px, 60vh); }
+@media (max-width: 600px) {
+  .row > i { display: none; }
+  .pic { position: relative; left: auto; bottom: auto; transform: none; z-index: -1; margin-top: calc(-3 * var(--line)); }
+  .pic img { max-height: 70vh; max-height: 70svh; }
+}
+"""
+
+# ---------------------------------------------------------------- pages
+
+# word in the first line, folder it lives in
+# the impressum is not in this line. its link is at the bottom of the first page only
+WORDS = [("ollie's", ""), ("karte", "karte"), ("wir", "wir"), ("<3", "<3")]
+
+
+def first_line(open_word, up, home=False):
+    """The one line of words. The open word is shown small.
+    On the first page "ollie's" is plain text: no link, no underline."""
+    out = []
+    for word, folder in WORDS:
+        # a link to a folder, like karte/ or ../ . the web server shows the index.html of that folder
+        href = (up + quote(folder) + "/") if folder else (up or "./")
+        w = escape(word, quote=False)
+        if home and not folder:
+            out.append(w)
+        elif word == open_word:
+            out.append(f'<span class="on"><i>{w}</i><a href="{href}">{w}</a></span>')
+        else:
+            out.append(f'<a href="{href}">{w}</a>')
+    return "<nav>" + " ".join(out) + "</nav>"
+
+
+def gap(open_word):
+    """Invisible copy of the words left of the open word. It pushes a list under its word."""
+    left = []
+    for word, _ in WORDS:
+        if word == open_word:
+            break
+        left.append(word)
+    return "<i>" + escape(" ".join(left) + " ", quote=False) + "</i>"
+
+
+def small_list(items, open_item, note="", pic="", mid=False):
+    """The small list. Links are crossed out by the style. The open item is plain text, not a link.
+    note is a line of text shown right under the open item.
+    pic is the picture of the open item. It is written right after the open item and its note:
+    on a computer the style lifts it into the middle of the window,
+    on a phone it opens there, inside the list, right under the name, and the note lies on top of it.
+    mid: on a phone too the picture stays in the middle of the screen and the list is not pushed down."""
+    lines = []
+    for name, label, *_ in items:
+        if not name:                      # a new group: an empty line, but not before the first one
+            if lines:
+                lines.append("")
+        elif name == open_item:           # the open one
+            line = f"<u>{escape(label)}</u>"
+            if note:
+                over = " over" if pic and not mid else ""       # on a phone the note lies over the picture
+                line += f'<br>\n<span class="note{over}"><span>{escape(note, quote=False)}</span></span>'
+            if pic:
+                cls = "pic mid" if mid else "pic"
+                line += f'\n<div class="{cls}">{pic}</div>'
+            lines.append(line)
+        else:
+            lines.append(f'<a href="{name}.html">{escape(label)}</a>')
+    return '<div class="sub">\n' + "<br>\n".join(lines) + "\n</div>"
+
+
+def under(open_word, inner):
+    """Things under the open word: the small list, and whatever follows it."""
+    return f'<div class="row">{gap(open_word)}<div>\n{inner}\n</div></div>'
+
+
+def choice(pics, shown, mid=False):
+    """The picture of the first page or of wir. try.js can swap it for one of the others in pics.
+    mid: on a phone too the picture stays in the middle of the screen (see "mid" in style.css)."""
+    img = ""
+    if shown and shown in PHONE:        # a second file for phones
+        img = f'<picture><source media="(max-width: 600px)" srcset="{PHONE[shown]}"><img src="{shown}" alt=""></picture>'
+    elif shown:
+        img = f'<img src="{shown}" alt="">'
+    hidden = "" if shown else " hidden"
+    n = pics.index(shown) + 1 if shown else 0
+    phone = " ".join(PHONE.get(f, "-") for f in pics)
+    cls = "pic choice mid" if mid else "pic choice"
+    return f'<div class="{cls}" data-pics="{" ".join(pics)}" data-phone="{phone}" data-shown="{n}"{hidden}>{img}</div>'
+
+
+def page(path, face, open_word, body, about="", style=""):
+    """face is the title in the browser tab. about is a short text for search engines (first page only).
+    style is what only this page needs on top of style.css."""
+    up = "../" * path.count("/")
+    about = f'\n<meta name="description" content="{escape(about)}">' if about else ""
+    # the one line that brings in the try-menu. without it the page is complete as it is
+    trying = f'\n<script src="{up}try.js"></script>' if TRY else ""
+    fetching = f'\n<script src="{up}prefetch.js"></script>\n' if PREFETCH else ""
+    # a page with an open picture in its list also loads scroll.js, which brings that picture into view on a phone
+    scrolling = f'\n<script src="{up}scroll.js"></script>' if '<div class="pic">' in body else ""
+    classes = " ".join(c for c in [f"font-{FONT}" if FONT else "", f"size-{SIZE}" if SIZE else ""] if c)
+    font = f' class="{classes}"' if classes else ""
+    own = f"\n<style>{style}</style>" if style else ""
+    html = f"""<!doctype html>
+<html lang="de"{font}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(face, quote=False)}</title>{about}
+<link rel="stylesheet" href="{up}style.css">{own}{trying}
+</head>
+<body>
+
+{first_line(open_word, up, home=(path == "index.html"))}
+
+{body.strip()}
+{scrolling}{fetching}
+</body>
+</html>
+"""
+    full = os.path.join(SITE, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(html)
+
+
+PREFETCH_JS = """// prefetch.js
+// (build.py writes this file. change the lists there, not here.)
+//
+// A little while after a page has finished loading, this quietly fetches the other pages, one after the other.
+// The browser keeps them, so the next click needs no waiting.
+// Order: first the pages of the top line, then every dish, then the <3 pages.
+// It does this once per visit: the next page carries on where this one stopped, or does nothing if all is fetched.
+
+var MENU = %s;
+
+var KARTE = %s;
+
+var HERZ = %s;
+
+// the folder this file is in. the lists above start from there
+var ROOT = document.currentScript.src.replace(/prefetch\\.js.*$/, '');
+
+// how long to wait after the page is completely there, in thousandths of a second
+var WAIT = 1500;
+
+// how many files of the list are fetched already in this visit. the browser tab remembers the number,
+// so nothing is fetched twice while someone clicks from page to page
+function fetchedSoFar() {
+  try { return Number(sessionStorage.getItem('ollies_fetched')) || 0; } catch (e) { return 0; }
+}
+function remember(count) {
+  try { sessionStorage.setItem('ollies_fetched', count); } catch (e) {}
+}
+
+// fetch one file, all of it. 'force-cache' means: if the browser has a copy already, it takes that
+// and does not ask the server at all. if it fails, never mind
+function fetchOne(file) {
+  return fetch(ROOT + file, { cache: 'force-cache' })
+    .then(function (answer) { return answer.blob(); })
+    .catch(function () {});
+}
+
+// fetch a list of files, one after the other, in the order of the list.
+// it starts after the files that were fetched on the pages before
+function fetchInOrder(files) {
+  var n = fetchedSoFar();
+  function next() {
+    if (n >= files.length) return;
+    fetchOne(files[n]).then(function () { n++; remember(n); next(); });
+  }
+  next();
+}
+
+// a phone can ask to save data. then the photos are left out and only the pages are fetched
+function withoutPhotos(files) {
+  return files.filter(function (file) { return !/\\.(jpg|png)$/.test(file); });
+}
+
+// start only when this page is completely there and has had a moment to settle, so it is never slowed down
+window.addEventListener('load', function () {
+  var files = MENU.concat(KARTE, HERZ);
+  if (navigator.connection && navigator.connection.saveData) files = withoutPhotos(files);
+  setTimeout(function () { fetchInOrder(files); }, WAIT);
+});
+"""
+
+
+def write_prefetch():
+    """Writes site/prefetch.js with the pages and photos of this build, in the order they are fetched."""
+    def js(files):
+        return "[\n" + ",\n".join(f'  "{quote(f, safe="/._")}"' for f in files) + "\n]"
+
+    menu = []
+    for word, folder in WORDS:
+        menu.append(folder + "/" if folder else "./")        # the same addresses the links use
+    if START_SHOWN:
+        menu.append(START_SHOWN)
+    if WIR_SHOWN:
+        menu.append("wir/" + WIR_SHOWN)
+        if WIR_SHOWN in PHONE:
+            menu.append("wir/" + PHONE[WIR_SHOWN])
+
+    karte = []
+    for name, label, text, photo, face in KARTE:
+        if name:
+            karte.append(f"karte/{name}.html")
+            if photo:
+                karte.append(f"karte/{name}.jpg")
+
+    herz = []
+    for name, *_ in HERZ:
+        herz += [f"<3/{name}.html", f"<3/{name}.jpg"]
+
+    with open(os.path.join(SITE, "prefetch.js"), "w", encoding="utf-8") as f:
+        f.write(PREFETCH_JS % (js(menu), js(karte), js(herz)))
+
+
+def build():
+    if PREFETCH:
+        write_prefetch()
+
+    # start
+    # the text of the first page starts one empty line under the first line
+    # the first page has the name in its title, so search engines show it
+    page("index.html", "ollie's <3", None,
+         f'<div class="row"><div>\n<span class="back">{START}</span>\n{choice(START_PICS, START_SHOWN, mid=True)}\n</div></div>',
+         about="Ollie's, Sandwiches in Prenzlauer Berg. Schönhauser Allee 56, 10437 Berlin. "
+               "Dienstag bis Freitag 11 bis 15 Uhr, Samstag 12 bis 18 Uhr.")
+
+    # karte
+    page("karte/index.html", "(===)", "karte", under("karte", small_list(KARTE, None)))
+    for name, label, text, photo, face in KARTE:
+        if not name:
+            continue
+        # the description and the picture go into the list, under the name
+        pic = f'<img src="{name}.jpg" alt="{escape(label)}">' if photo else ""
+        page(f"karte/{name}.html", face, "karte", under("karte", small_list(KARTE, name, text, pic)))
+
+    # wir
+    # the text drops down under its word, like a list. the picture sits in the middle, behind the text
+    empty_line = "<br>\n<br>\n"
+    story = empty_line.join(escape(paragraph, quote=False) for paragraph in WIR)
+    text = (f'<div class="text"><span class="back">\n{story}{empty_line}'
+            f'Wir freuen uns immer, von Gästen und aus der Nachbarschaft zu hören. '
+            f'Schreibt uns gern an <a href="mailto:{EMAIL}">{EMAIL}</a> oder lasst uns auf Instagram bei '
+            f'<a href="{INSTAGRAM}">@olliesberlin</a> ein &lt;3 da.\n</span></div>')
+    page("wir/index.html", "u_u", "wir", under("wir", text + "\n" + choice(WIR_PICS, WIR_SHOWN)), style=WIR_STYLE)
+
+    # <3
+    page("<3/index.html", "<3", "<3", under("<3", small_list(HERZ, None)))
+    for name, label, link, note in HERZ:
+        img = f'<img src="{name}.jpg" alt="{escape(label)}">'
+        if link:
+            img = f'<a href="{escape(link)}">{img}</a>'
+        page(f"<3/{name}.html", "<3", "<3", under("<3", small_list(HERZ, name, note, img, mid=True)))
+
+    # impressum
+    page("impressum/index.html", "[§]", None, f'<div class="row">{IMPRESSUM}</div>')
+
+
+if __name__ == "__main__":
+    build()
+    print("ok:", SITE)
