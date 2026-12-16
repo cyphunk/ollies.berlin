@@ -5,6 +5,7 @@
 # It writes the .html files and prefetch.js. Pictures, fonts, style.css, scroll.js and try.js are left alone.
 # The looks are in site/style.css. Only wir carries a few extra lines of style of its own.
 
+import re
 import os
 from html import escape
 from urllib.parse import quote
@@ -104,8 +105,17 @@ WIR = [
     "aufbauen. Mit Amjad entstand eine Küche, aus der richtig gutes Essen kommt.",
 ]
 
+# A notice at the top of the first page, above the opening hours. "" = no notice.
+# It gets a star before and after it. Each star is tied to its neighbour word, so it never stands alone on a line.
+# A day number is tied to its month in the same way ("4. Januar" is never split over two lines).
+NOTICE = "Winterpause 22.12. bis 4.1."
+NOTICE_LINES = ""
+if NOTICE:
+    tied = re.sub("([0-9]+[.]) ", lambda m: m.group(1) + "&nbsp;", escape(NOTICE))
+    NOTICE_LINES = "*&nbsp;" + tied + "&nbsp;*<br>\n<br>\n"
+
 START = f"""<br>
-Dienstag bis Freitag, 11 bis 15 Uhr<br>
+{NOTICE_LINES}Dienstag bis Freitag, 11 bis 15 Uhr<br>
 Samstag, 11 bis 18 Uhr<br>
 <br>
 <a href="{escape(MAP)}">Schönhauser Allee 56</a><br>
