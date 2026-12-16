@@ -77,7 +77,7 @@ KARTE = [
 # and the words of the link that follows that line (it goes to the same place as the picture; "" = no link)
 HERZ = [
     ("rabia_salfiti", "rabia salfiti", "https://rabiasalfiti.com/",
-     "Danke für das eigens angefertigte Holzdruck-Bild.", "rabiasalfiti.com"),
+     "Danke für den Holzschnitt auf Leinwand, eigens für Ollie's gemacht.", "rabiasalfiti.com"),
     ("dahlia_barakat", "dahlia barakat", "https://instagram.com/dahlias.cloud",
      "Danke für den Druck auf Hanf aus einem Projekt, das die Arbeit und den Kampf von Bäuerinnen und Bauern im Südlibanon archiviert.", "@dahlias.cloud"),
 ]
@@ -373,7 +373,7 @@ def build():
     page("index.html", "ollie's <3", None,
          f'<div class="row"><div>\n<span class="back">{START}</span>\n{choice(START_PICS, START_SHOWN, mid=True)}\n</div></div>',
          about="Ollie's, Sandwiches in Prenzlauer Berg. Schönhauser Allee 56, 10437 Berlin. "
-               "Dienstag bis Freitag 11 bis 15 Uhr, Samstag 12 bis 18 Uhr.")
+               "Dienstag bis Freitag 11 bis 15 Uhr, Samstag 11 bis 18 Uhr.")
 
     # karte
     page("karte/index.html", "(===)", "karte", under("karte", small_list(KARTE, None)))
