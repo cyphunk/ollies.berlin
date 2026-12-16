@@ -84,21 +84,20 @@ HERZ = [
 
 # the text of the wir page. one entry per paragraph. an empty line stands between them on the page
 WIR = [
-    "Für Ollie's haben wir uns eigene Sandwiches und Beilagen ausgedacht. In der Küche ist alles selbst "
-    "gemacht. Die Mayonnaise, die Sauce, bis hin zum Fond. Ein Teil der Karte wechselt mit der "
-    "Saison. Die Sandwiches gibt es mit Fleisch, mit Fisch und genauso ernst gemeint vegan, und "
-    "von der Wurzel bis zum Knochen werfen wir nichts weg.",
+    "Für Ollie's haben wir uns einzigartige Sandwiches und Beilagen ausgedacht. In unserer Küche bereiten "
+    "wir alles selbst zu. Vom Saucen-Fond bis zu den Pickles. Teile der Karte wechseln mit der Saison. "
+    "Es gibt Sandwiches mit Fleisch und mit Fisch sowie auch ein veganes Sandwich. Wir verwenden Zutaten "
+    "von der Wurzel bis zum Knochen und werfen nichts weg.",
 
-    "Das kennt Amjad Issawy, Mitgründer und Koch, von zu Hause in Nazareth. Seine Familie geht dort "
-    "seit Generationen jagen und sammelt wilde Kräuter. Er und seine Brüder sind in der Küche "
-    "ihrer Mutter groß geworden, einer Konditorin. Später hat er sieben Jahre in gehobenen "
-    "Restaurants in Belgien, Irland und London gekocht. Jetzt kocht er in Prenzlauer Berg. "
-    "Ach ja, und seine Hündin heißt Ollie.",
+    "Das hat Amjad Issawy, Mitgründer und Koch, zu Hause in Nazareth gelernt. Dort geht seine Familie "
+    "seit Generationen jagen und Kräuter sammeln. Amjad und seine Brüder sind in der Küche ihrer Mutter "
+    "groß geworden, die Konditorin ist. Später hat er sieben Jahre in gehobenen Restaurants in Belgien, "
+    "Irland und London gearbeitet. Jetzt kocht er in Prenzlauer Berg. Ach ja, und seine Hündin heißt Ollie.",
 
-    "Gegründet hat er Ollie's zusammen mit Nathan Fain. Der Anstoß, "
-    "miteinander etwas anzufangen, kam von Nathan, der schon lange in Berlin lebt "
-    "und viel Zeit mit Demoplakaten verbracht hat. Als die Nachrichten in den letzten Jahren kaum noch auszuhalten waren, wollte "
-    "er etwas aufbauen, das bleibt. Mit Amjad wurde daraus eine Küche, aus der richtig gutes Essen kommt.",
+    "Gegründet hat er Ollie's zusammen mit Nathan Fain. Der Anstoß zum gemeinsamen Restaurant kam von "
+    "Nathan, der schon lange in Berlin lebt und viel Zeit mit Protestplakaten verbracht hat. Als die "
+    "Nachrichten in den letzten Jahren kaum noch auszuhalten waren, wollte er in seiner Wahlheimat etwas "
+    "Eigenes aufbauen. Mit Amjad entstand eine Küche, aus der richtig gutes Essen kommt.",
 ]
 
 START = f"""<br>
@@ -389,7 +388,7 @@ def build():
     empty_line = "<br>\n<br>\n"
     story = empty_line.join(escape(paragraph, quote=False) for paragraph in WIR)
     text = (f'<div class="text"><span class="back">\n{story}{empty_line}'
-            f'Wir freuen uns immer, von Gästen und aus der Nachbarschaft zu hören. '
+            f'Wir freuen uns immer, von unseren Gästen und aus der Nachbarschaft zu hören. '
             f'Schreibt uns gern an <a href="mailto:{EMAIL}">{EMAIL}</a> oder auf Instagram, '
             f'<a href="{INSTAGRAM}">@olliesberlin</a>, und lasst uns ein &lt;3 da.\n</span></div>')
     page("wir/index.html", "u_u", "wir", under("wir", text + "\n" + choice(WIR_PICS, WIR_SHOWN)), style=WIR_STYLE)
