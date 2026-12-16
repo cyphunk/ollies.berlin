@@ -95,8 +95,8 @@ WIR = [
     "Ach ja, und seine Hündin heißt Ollie.",
 
     "Gegründet hat er Ollie's zusammen mit Nathan Fain. Der Anstoß, "
-    "miteinander etwas anzufangen, kam von Nathan, der seit zwanzig Jahren in Berlin lebt "
-    "und viel Zeit mit Demoplakaten verbracht hat. Als die Nachrichten zuletzt kaum noch auszuhalten waren, wollte "
+    "miteinander etwas anzufangen, kam von Nathan, der schon lange in Berlin lebt "
+    "und viel Zeit mit Demoplakaten verbracht hat. Als die Nachrichten in den letzten Jahren kaum noch auszuhalten waren, wollte "
     "er etwas aufbauen, das bleibt. Mit Amjad wurde daraus eine Küche, aus der richtig gutes Essen kommt.",
 ]
 
@@ -388,8 +388,8 @@ def build():
     story = empty_line.join(escape(paragraph, quote=False) for paragraph in WIR)
     text = (f'<div class="text"><span class="back">\n{story}{empty_line}'
             f'Wir freuen uns immer, von Gästen und aus der Nachbarschaft zu hören. '
-            f'Schreibt uns gern an <a href="mailto:{EMAIL}">{EMAIL}</a> oder lasst uns auf Instagram bei '
-            f'<a href="{INSTAGRAM}">@olliesberlin</a> ein &lt;3 da.\n</span></div>')
+            f'Schreibt uns gern an <a href="mailto:{EMAIL}">{EMAIL}</a> oder auf Instagram, '
+            f'<a href="{INSTAGRAM}">@olliesberlin</a>, und lasst uns ein &lt;3 da.\n</span></div>')
     page("wir/index.html", "u_u", "wir", under("wir", text + "\n" + choice(WIR_PICS, WIR_SHOWN)), style=WIR_STYLE)
 
     # <3
