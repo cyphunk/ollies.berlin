@@ -115,7 +115,7 @@ if NOTICE:
     NOTICE_LINES = "*&nbsp;" + tied + "&nbsp;*<br>\n<br>\n"
 
 START = f"""<br>
-{NOTICE_LINES}Dienstag bis Freitag, 11 bis 15 Uhr<br>
+{NOTICE_LINES}Dienstag bis Freitag, 11 bis 17 Uhr<br>
 Samstag, 11 bis 18 Uhr<br>
 <br>
 <a href="{escape(MAP)}">Schönhauser Allee 56</a><br>
@@ -407,7 +407,7 @@ def build():
          f'<div class="row"><div>\n<span class="back">{START}</span>\n{choice(START_PICS, START_SHOWN, mid=True)}\n</div></div>\n\n{START_FOOT}',
          style=START_STYLE,
          about="Ollie's, Sandwiches in Prenzlauer Berg. Schönhauser Allee 56, 10437 Berlin. "
-               "Dienstag bis Freitag 11 bis 15 Uhr, Samstag 11 bis 18 Uhr.")
+               "Dienstag bis Freitag 11 bis 17 Uhr, Samstag 11 bis 18 Uhr.")
 
     # karte
     page("karte/index.html", "(===)", "karte", under("karte", small_list(KARTE, None)))
