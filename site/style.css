@@ -75,6 +75,14 @@ i { visibility: hidden; white-space: pre; }
 .pic { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1; }
 .pic img { max-width: min(640px, 100vw); max-height: min(640px, calc(100vh - 100px)); }
 
+/* a picture that is a link (the <3 pictures) can carry a few words at its inside bottom left:
+   where the picture leads to. the words are part of the picture's link.
+   they keep one letter of room to the picture's left and bottom edge.
+   like every line of text they have the page colour behind them */
+.pic a { position: relative; display: block; }
+.pic a img { display: block; }
+.cap { position: absolute; left: var(--space); bottom: var(--space); padding: 0 var(--space); background: #fdfcfa; text-decoration: underline; }
+
 /* on a phone a list is different. long lines wrap, and the picture opens inside the list:
    it starts right under the name of the open item, and the description lies on top of it.
    the rest of the list goes on under the picture.

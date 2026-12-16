@@ -78,7 +78,7 @@ KARTE = [
 ]
 
 # file name, name in the list, where the picture links to (may be empty), line shown under the open name,
-# and the words of the link that follows that line (it goes to the same place as the picture; "" = no link)
+# and the words shown at the inside bottom of the picture, which say where the picture leads to ("" = no words)
 HERZ = [
     ("rabia_salfiti", "rabia salfiti", "https://rabiasalfiti.com/",
      "Danke für den Holzschnitt auf Leinwand, eigens für Raum gemacht.", "rabiasalfiti.com"),
@@ -190,14 +190,13 @@ def gap(open_word):
     return "<i>" + escape(" ".join(left) + " ", quote=False) + "</i>"
 
 
-def small_list(items, open_item, note="", pic="", mid=False, note_link=""):
+def small_list(items, open_item, note="", pic="", mid=False):
     """The small list. Links are crossed out by the style. The open item is plain text, not a link.
     note is a line of text shown right under the open item.
     pic is the picture of the open item. It is written right after the open item and its note:
     on a computer the style lifts it into the middle of the window,
     on a phone it opens there, inside the list, right under the name, and the note lies on top of it.
-    mid: on a phone too the picture stays in the middle of the screen and the list is not pushed down.
-    note_link: a ready-made link that is written after the note, on the same line."""
+    mid: on a phone too the picture stays in the middle of the screen and the list is not pushed down."""
     lines = []
     for name, label, *_ in items:
         if not name:                      # a new group: an empty line, but not before the first one
@@ -207,8 +206,7 @@ def small_list(items, open_item, note="", pic="", mid=False, note_link=""):
             line = f"<u>{escape(label)}</u>"
             if note:
                 over = " over" if pic and not mid else ""       # on a phone the note lies over the picture
-                after = f" {note_link}" if note_link else ""
-                line += f'<br>\n<span class="note{over}"><span>{escape(note, quote=False)}{after}</span></span>'
+                line += f'<br>\n<span class="note{over}"><span>{escape(note, quote=False)}</span></span>'
             if pic:
                 cls = "pic mid" if mid else "pic"
                 line += f'\n<div class="{cls}">{pic}</div>'
@@ -402,12 +400,10 @@ def build():
     page("<3/index.html", "<3", "<3", under("<3", small_list(HERZ, None)))
     for name, label, link, note, link_words in HERZ:
         img = f'<img src="{name}.jpg" alt="{escape(label)}">'
-        note_link = ""
-        if link:
-            img = f'<a href="{escape(link)}">{img}</a>'
-            if link_words:
-                note_link = f'<a href="{escape(link)}">{escape(link_words)}</a>'
-        page(f"<3/{name}.html", "<3", "<3", under("<3", small_list(HERZ, name, note, img, mid=True, note_link=note_link)))
+        if link:        # the picture is a link, and the words at its inside bottom are part of that link
+            words = f'<span class="cap">{escape(link_words)}</span>' if link_words else ""
+            img = f'<a href="{escape(link)}">{img}{words}</a>'
+        page(f"<3/{name}.html", "<3", "<3", under("<3", small_list(HERZ, name, note, img, mid=True)))
 
     # impressum
     page("impressum/index.html", "[§]", None, f'<div class="row">{IMPRESSUM}</div>')
