@@ -285,6 +285,8 @@ def page(path, face, open_word, body, about="", style=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(face, quote=False)}</title>{about}
+<link rel="icon" href="{up}favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="{up}icon.png">
 <link rel="stylesheet" href="{up}style.css">{own}{trying}
 </head>
 <body>
