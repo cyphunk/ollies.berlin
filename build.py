@@ -64,7 +64,7 @@ KARTE = [
      "Sauce Tartare, eingelegte Chili, Kräutersalat, Pommes, geröstete Zwiebeln", True, "><(°>"),
     ("veganes_cheesesteak", "veganes_cheesesteak",
      "geröstete Cashew-Creme, Tofu, Rucola, Zwiebeln auf 3 Arten: karamellisiert, eingelegt und knusprig", True, "^o^"),
-    ("", "beilagen", "", False, ""),
+    ("", "vorspeisen", "", False, ""),
     ("haehnchenkroketten", "hähnchenkroketten",
      "Sesam-Chili-Mayo, Limettenabrieb", True, "(°>"),
     ("rosenkohl", "rosenkohl",
@@ -89,7 +89,7 @@ HERZ = [
 
 # the text of the wir page. one entry per paragraph. an empty line stands between them on the page
 WIR = [
-    "Für Ollie's haben wir uns einzigartige Sandwiches und Beilagen ausgedacht. In unserer Küche bereiten "
+    "Für Ollie's haben wir uns einzigartige Sandwiches und Vorspeisen ausgedacht. In unserer Küche bereiten "
     "wir alles selbst zu. Vom Saucen-Fond bis zu den Pickles. Teile der Karte wechseln mit der Saison. "
     "Es gibt Sandwiches mit Fleisch und mit Fisch sowie auch ein veganes Sandwich. Wir verwenden Zutaten "
     "von der Wurzel bis zum Knochen und werfen nichts weg.",
