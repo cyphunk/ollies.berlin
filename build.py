@@ -94,7 +94,7 @@ WIR = [
     "groß geworden, die Konditorin ist. Später hat er sieben Jahre in gehobenen Restaurants in Belgien, "
     "Irland und London gearbeitet. Jetzt kocht er in Prenzlauer Berg. Ach ja, und seine Hündin heißt Ollie.",
 
-    "Gegründet hat er Ollie's zusammen mit Nathan Fain. Der Anstoß zum gemeinsamen Restaurant kam von "
+    "Gegründet hat er Ollie's zusammen mit Nathan Fain. Der Anstoß, miteinander etwas anzufangen, kam von "
     "Nathan, der schon lange in Berlin lebt und viel Zeit mit Protestplakaten verbracht hat. Als die "
     "Nachrichten in den letzten Jahren kaum noch auszuhalten waren, wollte er in seiner Wahlheimat etwas "
     "Eigenes aufbauen. Mit Amjad entstand eine Küche, aus der richtig gutes Essen kommt.",
