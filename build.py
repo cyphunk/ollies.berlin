@@ -77,7 +77,7 @@ KARTE = [
 # and the words of the link that follows that line (it goes to the same place as the picture; "" = no link)
 HERZ = [
     ("rabia_salfiti", "rabia salfiti", "https://rabiasalfiti.com/",
-     "Danke für den Holzschnitt auf Leinwand, eigens für Ollie's gemacht.", "rabiasalfiti.com"),
+     "Danke für den Holzschnitt auf Leinwand, eigens für Raum gemacht.", "rabiasalfiti.com"),
     ("dahlia_barakat", "dahlia barakat", "https://instagram.com/dahlias.cloud",
      "Danke für den Druck auf Hanf aus einem Projekt, das die Arbeit und den Kampf von Bäuerinnen und Bauern im Südlibanon archiviert.", "@dahlias.cloud"),
 ]
