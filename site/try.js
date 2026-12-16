@@ -97,6 +97,19 @@
     menu.appendChild(div);
   }
 
+  // the menu shows fully for 5 seconds, then becomes half see-through.
+  // with the mouse over it (or after a tap on a phone) it is fully there again
+  function fade(menu) {
+    var timer;
+    function full() { clearTimeout(timer); menu.style.opacity = '1'; }
+    function later() { clearTimeout(timer); timer = setTimeout(function () { menu.style.opacity = '0.5'; }, 5000); }
+    menu.style.transition = 'opacity 0.6s';
+    menu.addEventListener('mouseenter', full);
+    menu.addEventListener('mouseleave', function () { clearTimeout(timer); menu.style.opacity = '0.5'; });
+    menu.addEventListener('touchstart', function () { full(); later(); }, { passive: true });
+    full(); later();
+  }
+
   function draw() {
     var menu = document.getElementById('try');
     if (!menu) {
@@ -105,6 +118,7 @@
       menu.style.cssText = 'position:fixed; right:0; bottom:0; z-index:9; padding:0 4px; text-align:right;' +
                            'background:#fdfcfa; font:12px/21px "Courier New",Courier,monospace; letter-spacing:0';
       document.body.appendChild(menu);
+      fade(menu);
     }
     menu.innerHTML = '';
 
