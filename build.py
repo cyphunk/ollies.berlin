@@ -97,7 +97,7 @@ WIR = [
     "Gegründet hat er Ollie's zusammen mit Nathan Fain. Der Anstoß, miteinander etwas anzufangen, kam von "
     "Nathan, der schon lange in Berlin lebt und viel Zeit mit Protestplakaten verbracht hat. Als die "
     "Nachrichten in den letzten Jahren kaum noch auszuhalten waren, wollte er in seiner Wahlheimat etwas "
-    "Eigenes aufbauen. Mit Amjad entstand eine Küche, aus der richtig gutes Essen kommt.",
+    "aufbauen. Mit Amjad entstand eine Küche, aus der richtig gutes Essen kommt.",
 ]
 
 START = f"""<br>
