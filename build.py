@@ -31,7 +31,7 @@ PREFETCH = True
 
 # ---------------------------------------------------------------- content
 
-MAP = "https://www.google.com/maps/search/?api=1&query=Sch%C3%B6nhauser+Allee+56%2C+10437+Berlin"
+MAP = "https://maps.app.goo.gl/cGDRxN7hfWVA5GmQ8"
 INSTAGRAM = "https://instagram.com/olliesberlin"
 EMAIL = "hello@ollies.berlin"
 
@@ -73,12 +73,13 @@ KARTE = [
      "Mastix-Grießpudding, Schlagsahne, Geraniensirup, Pistazien", True, "@}->--"),
 ]
 
-# file name, name in the list, where the picture links to (may be empty), line shown under the open name
+# file name, name in the list, where the picture links to (may be empty), line shown under the open name,
+# and the words of the link that follows that line (it goes to the same place as the picture; "" = no link)
 HERZ = [
     ("rabia_salfiti", "rabia salfiti", "https://rabiasalfiti.com/",
-     "für das eigens angefertigte Holzdruck-Bild"),
+     "Danke für das eigens angefertigte Holzdruck-Bild.", "rabiasalfiti.com"),
     ("dahlia_barakat", "dahlia barakat", "https://instagram.com/dahlias.cloud",
-     "für den Druck auf Hanf aus einem Projekt, das die Arbeit und den Kampf von Bäuerinnen und Bauern im Südlibanon archiviert"),
+     "Danke für den Druck auf Hanf aus einem Projekt, das die Arbeit und den Kampf von Bäuerinnen und Bauern im Südlibanon archiviert.", "@dahlias.cloud"),
 ]
 
 # the text of the wir page. one entry per paragraph. an empty line stands between them on the page
@@ -102,26 +103,25 @@ WIR = [
 
 START = f"""<br>
 Dienstag bis Freitag, 11 bis 15 Uhr<br>
-Samstag, 12 bis 18 Uhr<br>
+Samstag, 11 bis 18 Uhr<br>
 <br>
-Schönhauser Allee 56 (<a href="{escape(MAP)}">map</a>)<br>
+<a href="{escape(MAP)}">Schönhauser Allee 56</a><br>
 <br>
 ig: <a href="{INSTAGRAM}">@olliesberlin</a><br>
 <br>
 <a href="impressum/">impressum</a>"""
 
 IMPRESSUM = """<div class="text">
-Impressum<br>
 <br>
-Amira's Kitchen GmbH<br>
+Amira's Kitchen GmbH c/o Ollie's<br>
 Schönhauser Allee 56, 10437 Berlin<br>
 <br>
+Amtsgericht Charlottenburg, HRB 282967 B<br>
+USt-IdNr. DE460444103<br>
 Geschäftsführer: Nathan Fain<br>
-Handelsregister: Amtsgericht Charlottenburg, HRB 282967 B<br>
-USt-IdNr.: DE460444103<br>
 <br>
-E-Mail: <a href="mailto:hello@ollies.berlin">hello@ollies.berlin</a><br>
-Telefon: <a href="tel:+4915228967699">+49 1522 8967699</a><br>
+<a href="mailto:hello@ollies.berlin">hello@ollies.berlin</a><br>
+<a href="tel:+4915228967699">+49 1522 8967699</a><br>
 <br>
 Datenschutz<br>
 Diese Seite setzt keine Cookies und lädt nichts von anderen Servern.
@@ -187,13 +187,14 @@ def gap(open_word):
     return "<i>" + escape(" ".join(left) + " ", quote=False) + "</i>"
 
 
-def small_list(items, open_item, note="", pic="", mid=False):
+def small_list(items, open_item, note="", pic="", mid=False, note_link=""):
     """The small list. Links are crossed out by the style. The open item is plain text, not a link.
     note is a line of text shown right under the open item.
     pic is the picture of the open item. It is written right after the open item and its note:
     on a computer the style lifts it into the middle of the window,
     on a phone it opens there, inside the list, right under the name, and the note lies on top of it.
-    mid: on a phone too the picture stays in the middle of the screen and the list is not pushed down."""
+    mid: on a phone too the picture stays in the middle of the screen and the list is not pushed down.
+    note_link: a ready-made link that is written after the note, on the same line."""
     lines = []
     for name, label, *_ in items:
         if not name:                      # a new group: an empty line, but not before the first one
@@ -203,7 +204,8 @@ def small_list(items, open_item, note="", pic="", mid=False):
             line = f"<u>{escape(label)}</u>"
             if note:
                 over = " over" if pic and not mid else ""       # on a phone the note lies over the picture
-                line += f'<br>\n<span class="note{over}"><span>{escape(note, quote=False)}</span></span>'
+                after = f" {note_link}" if note_link else ""
+                line += f'<br>\n<span class="note{over}"><span>{escape(note, quote=False)}{after}</span></span>'
             if pic:
                 cls = "pic mid" if mid else "pic"
                 line += f'\n<div class="{cls}">{pic}</div>'
@@ -394,11 +396,14 @@ def build():
 
     # <3
     page("<3/index.html", "<3", "<3", under("<3", small_list(HERZ, None)))
-    for name, label, link, note in HERZ:
+    for name, label, link, note, link_words in HERZ:
         img = f'<img src="{name}.jpg" alt="{escape(label)}">'
+        note_link = ""
         if link:
             img = f'<a href="{escape(link)}">{img}</a>'
-        page(f"<3/{name}.html", "<3", "<3", under("<3", small_list(HERZ, name, note, img, mid=True)))
+            if link_words:
+                note_link = f'<a href="{escape(link)}">{escape(link_words)}</a>'
+        page(f"<3/{name}.html", "<3", "<3", under("<3", small_list(HERZ, name, note, img, mid=True, note_link=note_link)))
 
     # impressum
     page("impressum/index.html", "[§]", None, f'<div class="row">{IMPRESSUM}</div>')
