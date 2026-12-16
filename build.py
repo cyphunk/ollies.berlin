@@ -110,9 +110,18 @@ Samstag, 11 bis 18 Uhr<br>
 <br>
 <a href="{escape(MAP)}">Schönhauser Allee 56</a><br>
 <br>
-ig: <a href="{INSTAGRAM}">@olliesberlin</a><br>
-<br>
-<a href="impressum/">impressum</a>"""
+ig: <a href="{INSTAGRAM}">@olliesberlin</a>"""
+
+# the impressum link stands alone at the bottom of the first page
+START_FOOT = '<div class="foot"><a href="impressum/">impressum</a></div>'
+
+# only the first page needs this: the page is at least as high as the window, and the impressum link
+# is pushed down to its bottom. if the text does not fit into the window, the link simply follows the text
+START_STYLE = """
+body { min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; padding-bottom: 0; }
+.foot { margin-top: auto; padding: var(--line) 0; }
+.foot a { background: #fdfcfa; }
+"""
 
 IMPRESSUM = """<div class="text">
 <br>
@@ -383,7 +392,8 @@ def build():
     # the text of the first page starts one empty line under the first line
     # the first page has the name in its title, so search engines show it
     page("index.html", "ollie's <3", None,
-         f'<div class="row"><div>\n<span class="back">{START}</span>\n{choice(START_PICS, START_SHOWN, mid=True)}\n</div></div>',
+         f'<div class="row"><div>\n<span class="back">{START}</span>\n{choice(START_PICS, START_SHOWN, mid=True)}\n</div></div>\n\n{START_FOOT}',
+         style=START_STYLE,
          about="Ollie's, Sandwiches in Prenzlauer Berg. Schönhauser Allee 56, 10437 Berlin. "
                "Dienstag bis Freitag 11 bis 15 Uhr, Samstag 11 bis 18 Uhr.")
 
