@@ -86,7 +86,7 @@ WIR = [
     "Für Ollie's haben wir uns eigene Sandwiches und Beilagen ausgedacht. In der Küche ist alles selbst "
     "gemacht. Die Mayonnaise, die Sauce, bis hin zum Fond. Ein Teil der Karte wechselt mit der "
     "Saison. Die Sandwiches gibt es mit Fleisch, mit Fisch und genauso ernst gemeint vegan, und "
-    "von der Schale bis zum Knochen werfen wir nichts weg.",
+    "von der Wurzel bis zum Knochen werfen wir nichts weg.",
 
     "Das kennt Amjad Issawy, Mitgründer und Koch, von zu Hause in Nazareth. Seine Familie geht dort "
     "seit Generationen jagen und sammelt wilde Kräuter. Er und seine Brüder sind in der Küche "
@@ -96,7 +96,7 @@ WIR = [
 
     "Gegründet hat er Ollie's zusammen mit Nathan Fain. Der Anstoß, "
     "miteinander etwas anzufangen, kam von Nathan, der seit zwanzig Jahren in Berlin lebt "
-    "und immer wieder Demoplakate gemalt hat. Als die Nachrichten zuletzt kaum noch auszuhalten waren, wollte "
+    "und viel Zeit mit Demoplakaten verbracht hat. Als die Nachrichten zuletzt kaum noch auszuhalten waren, wollte "
     "er etwas aufbauen, das bleibt. Mit Amjad wurde daraus eine Küche, aus der richtig gutes Essen kommt.",
 ]
 
