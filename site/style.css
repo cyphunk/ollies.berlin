@@ -82,8 +82,13 @@ i { visibility: hidden; white-space: pre; }
      a picture that would be higher is made smaller as a whole and sits in the middle */
   .pic img { width: auto; max-width: 100%; max-height: 70vh; max-height: 70svh; margin: 0 auto; }
   .pic:not(.mid) + br { display: none; }
+  /* in a list the next item follows directly under the picture, with no empty line.
+     when the open item is the last of its group, the empty line between the groups would follow the picture:
+     it is left out as well. everywhere else the empty line between the groups stays */
+  .sub .pic:not(:last-child) { margin-bottom: 0; }
+  .pic:not(.mid) + br + br { display: none; }
   /* scroll.js brings the open picture into view. this keeps two lines free under it,
-     so the next line of the list shows too */
+     so the next lines of the list show too */
   .pic img { scroll-margin-bottom: calc(2 * var(--line)); }
   /* a picture marked "mid" does not open inside a list. on a phone too it stays in the middle of the screen,
      behind the text, with four spaces free left and right. the list is not pushed down.
