@@ -92,7 +92,7 @@ WIR = [
     "seit Generationen jagen und sammelt wilde Kräuter. Er und seine Brüder sind in der Küche "
     "ihrer Mutter groß geworden, einer Konditorin. Später hat er sieben Jahre in gehobenen "
     "Restaurants in Belgien, Irland und London gekocht. Jetzt kocht er in Prenzlauer Berg. "
-    "Ach ja, Ollie ist seine Hündin.",
+    "Ach ja, und seine Hündin heißt Ollie.",
 
     "Gegründet hat er Ollie's zusammen mit Nathan Fain. Der Anstoß, "
     "miteinander etwas anzufangen, kam von Nathan, der seit zwanzig Jahren in Berlin lebt "
