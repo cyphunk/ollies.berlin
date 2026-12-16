@@ -42,14 +42,14 @@ EMAIL = "hello@ollies.berlin"
 # Pictures for the first page and for wir. They sit in the middle of the window, like the food pictures.
 # PICS:  the files to choose from, in the page's folder. In the try-menu they are img1, img2, ...
 # SHOWN: the one a visitor sees. "" = no picture.
-# PHONE: a picture can have a second file that phones show instead (same folder).
-#        ollie.png has a lot of empty space above the dog, which keeps the dog small and low on a computer.
-#        on a phone the picture comes under the text, so there the same drawing without the empty space is used.
-PHONE = {"ollie.png": "ollie_phone.png"}
+# PHONE: a picture can have a second file that phones show instead (same folder), like {"big.png": "small.png"}.
+#        not in use now: the dog drawing ollie_phone.png (cut close around the dog) is shown on every screen.
+#        ollie.png, the same drawing with a lot of empty space around the dog, is not used any more.
+PHONE = {}
 START_PICS = ["innen.jpg"]
 START_SHOWN = ""
-WIR_PICS = ["ollie.png", "sofa.jpg"]
-WIR_SHOWN = "ollie.png"
+WIR_PICS = ["ollie_phone.png", "sofa.jpg"]
+WIR_SHOWN = "ollie_phone.png"
 
 # file name, name in the list, description (may be empty), has a photo, face in the tab title
 # a line with an empty file name starts a new group. the word is not shown: there is just an empty line
@@ -149,10 +149,20 @@ Verantwortlich ist die Amira's Kitchen GmbH, Anschrift und Kontakt wie oben.
 WIR_STYLE = """
 .pic { top: auto; bottom: max(50px, calc(50% - 320px)); transform: translateX(-50%); }
 .pic img { max-height: min(640px, 60vh); }
+/* the dog drawing is kept small: as big as the dog was while its file still had empty space around it */
+.pic img[src*="ollie"] { max-height: min(273px, 26vh); }
+/* a low window on a computer: the text fills the window, so a picture in the middle would be hidden behind it.
+   there the picture stands at the right end of the text and overlaps the ends of the lines by three letters.
+   --textright is where the text ends: the page's left edge, the words before "wir" in the first line, and the text */
+@media (min-width: 1000px) and (max-height: 879px) {
+  .pic { --textright: calc(4 * var(--space) + BEFORE * 0.6 * var(--big) + 42 * var(--small));
+         left: calc(var(--textright) - 3 * var(--space)); transform: none; }
+  .pic img { max-width: calc(100vw - var(--textright)); max-height: 45vh; }       /* a photo is a bit smaller here */
+}
 @media (max-width: 600px) {
   .row > i { display: none; }
   .pic { position: relative; left: auto; bottom: auto; transform: none; z-index: -1; margin-top: calc(-3 * var(--line)); }
-  .pic img { max-height: 70vh; max-height: 70svh; }
+  .pic img, .pic img[src*="ollie"] { max-height: 70vh; max-height: 70svh; }
 }
 """
 
@@ -394,7 +404,9 @@ def build():
             f'Wir freuen uns immer, von unseren Gästen und aus der Nachbarschaft zu hören. '
             f'Schreibt uns gern an <a href="mailto:{EMAIL}">{EMAIL}</a> oder auf Instagram, '
             f'<a href="{INSTAGRAM}">@olliesberlin</a>, und lasst uns ein &lt;3 da.\n</span></div>')
-    page("wir/index.html", "u_u", "wir", under("wir", text + "\n" + choice(WIR_PICS, WIR_SHOWN)), style=WIR_STYLE)
+    before = sum(len(word) + 1 for word, folder in WORDS[:[folder for word, folder in WORDS].index("wir")])   # "ollie's karte " = 14
+    page("wir/index.html", "u_u", "wir", under("wir", text + "\n" + choice(WIR_PICS, WIR_SHOWN)),
+         style=WIR_STYLE.replace("BEFORE", str(before)))
 
     # <3
     page("<3/index.html", "<3", "<3", under("<3", small_list(HERZ, None)))

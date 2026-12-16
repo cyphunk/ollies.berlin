@@ -11,7 +11,6 @@ var MENU = [
   "karte/",
   "wir/",
   "%3C3/",
-  "wir/ollie.png",
   "wir/ollie_phone.png"
 ];
 
