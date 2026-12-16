@@ -33,7 +33,7 @@ PREFETCH = True
 
 MAP = "https://www.google.com/maps/search/?api=1&query=Sch%C3%B6nhauser+Allee+56%2C+10437+Berlin"
 INSTAGRAM = "https://instagram.com/olliesberlin"
-EMAIL = "amiras.kitchen.adm@gmail.com"
+EMAIL = "hello@ollies.berlin"
 
 # Pictures for the first page and for wir. They sit in the middle of the window, like the food pictures.
 # PICS:  the files to choose from, in the page's folder. In the try-menu they are img1, img2, ...
@@ -120,7 +120,7 @@ Geschäftsführer: Nathan Fain<br>
 Handelsregister: Amtsgericht Charlottenburg, HRB 282967 B<br>
 USt-IdNr.: DE460444103<br>
 <br>
-E-Mail: <a href="mailto:amiras.kitchen.adm@gmail.com">amiras.kitchen.adm@gmail.com</a><br>
+E-Mail: <a href="mailto:hello@ollies.berlin">hello@ollies.berlin</a><br>
 Telefon: <a href="tel:+4915228967699">+49 1522 8967699</a><br>
 <br>
 Datenschutz<br>
