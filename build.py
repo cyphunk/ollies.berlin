@@ -96,7 +96,7 @@ HERZ = [
 WIR = [
     "Für Ollie's haben wir uns einzigartige Sandwiches und Vorspeisen ausgedacht. In der Küche bereiten "
     "wir alles selbst zu. Vom Saucen-Fond bis zu den Pickles. Teile der Karte wechseln mit der Saison. "
-    "Es gibt Sandwiches mit Fleisch und mit Fisch sowie auch ein veganes Sandwich. Wir verwenden Zutaten "
+    "Es gibt Sandwiches mit Fleisch und mit Fisch sowie auch vegane. Wir verwenden Zutaten "
     "von der Wurzel bis zum Knochen und werfen nichts weg.",
 
     "Das hat Amjad Issawy, Mitgründer und Koch, zu Hause in Nazareth gelernt. Dort geht seine Familie "
