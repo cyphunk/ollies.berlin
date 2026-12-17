@@ -22,7 +22,7 @@ TRY = True
 #                             "sans" = the plain font the phone or computer already has
 #                             (Roboto on Android, San Francisco on iPhone and Mac, Segoe on Windows)
 # CASE, the first line:       ""  = small letters, as written,  "title" = every word starts with a capital,
-#                             "upper" = all capitals, a fifth smaller
+#                             "upper" = all capitals, 1pt smaller
 MENU_FONT = ""
 TEXT_FONT = ""
 CASE = ""

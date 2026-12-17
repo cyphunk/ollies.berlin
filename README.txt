@@ -50,7 +50,7 @@ the try-menu:  the two lines at the bottom right ("font: full, menu, plain", "si
                    font the phone or computer already has.
                  - capitals in the first line: CASE. "" = small letters (now, "lower" in the
                    try-menu), "title" = every word starts with a capital, "upper" = all
-                   capitals, a fifth smaller.
+                   capitals, 1pt smaller.
                  - size: SIZE at the top of build.py. 2 = what a visitor sees now ("+2" in the
                    try-menu). 0 = the first, smaller size. 4 = another 2pt bigger.
                    line heights and margins grow with it.

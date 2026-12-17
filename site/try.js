@@ -4,7 +4,7 @@
 //
 //   menu:       mono, playfair          the font of the first line (ollie's karte wir <3)
 //   menu case:  lower, Camel, UPPER     the first line in small letters, with a capital at the start of
-//                                       every word, or all in capitals (then a fifth smaller)
+//                                       every word, or all in capitals (then 1pt smaller)
 //   text:       mono, playfair, sans    the font of all other text. sans = the plain font the phone or
 //                                       computer already has (Roboto on Android, San Francisco on Apple)
 //   size:       +0, +2, +3, +4          all text as it is, or 2pt, 3pt or 4pt bigger

@@ -50,15 +50,15 @@ html {
 
 /* capitals in the first line. without a class it is written in small letters, as it stands in build.py.
    <html class="case-title"> = every word starts with a capital (Ollie's Karte Wir <3).
-   <html class="case-upper"> = all capitals, a fifth smaller. the line height stays, so nothing under it moves.
+   <html class="case-upper"> = all capitals, 1pt smaller. the line height stays, so nothing under it moves.
    CASE in build.py writes the class. try.js can swap it.
    the <i> spacers get the same, so the text under the first line still starts under the right word */
 .case-title nav, .case-title i { text-transform: capitalize; }
 /* the small open word follows its invisible copy without a space, so the browser takes it for the middle
    of a word and leaves it small. its first letter is made a capital on its own */
 .case-title .on a::first-letter { text-transform: uppercase; }
-.case-upper nav, .case-upper i { text-transform: uppercase; font-size: calc(var(--big) * 0.8); }
-.case-upper .on a { font-size: calc(var(--menusmall) * 0.8); }
+.case-upper nav, .case-upper i { text-transform: uppercase; font-size: calc(var(--big) - 1pt); }
+.case-upper .on a { font-size: calc(var(--menusmall) - 1pt); }
 
 /* the whole page starts two spaces in from the left edge */
 body { margin: 0 0 0 calc(2 * var(--space)); color: #161514; font: var(--small)/var(--line) var(--font); }
