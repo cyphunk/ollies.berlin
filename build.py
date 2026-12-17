@@ -12,15 +12,20 @@ from urllib.parse import quote
 
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 
-# The small menu at the bottom right for trying fonts and pictures (site/try.js).
+# The small menu at the bottom right for trying fonts, sizes, capitals and pictures (site/try.js).
 # False = it is left out of every page, and every page shows what is set below.
 TRY = True
 
-# The font a visitor sees.
-# ""     = typewriter everywhere ("plain" in the try-menu)
-# "menu" = playfair display in the first line, typewriter for everything else
-# "full" = playfair display everywhere
-FONT = ""
+# The fonts a visitor sees, and how the first line (ollie's karte wir <3) is written.
+# MENU_FONT, the first line:  ""  = typewriter,  "play" = playfair display
+# TEXT_FONT, all other text:  ""  = typewriter,  "play" = playfair display,
+#                             "sans" = the plain font the phone or computer already has
+#                             (Roboto on Android, San Francisco on iPhone and Mac, Segoe on Windows)
+# CASE, the first line:       ""  = small letters, as written,  "title" = every word starts with a capital,
+#                             "upper" = all capitals, a fifth smaller
+MENU_FONT = ""
+TEXT_FONT = ""
+CASE = ""
 
 # The size of all text. 0 = the first, smaller size, 2 = everything 2pt bigger (what a visitor sees),
 # 4 = everything 4pt bigger.
@@ -82,9 +87,9 @@ KARTE = [
 # and the words shown at the inside bottom of the picture, which say where the picture leads to ("" = no words)
 HERZ = [
     ("rabia_salfiti", "rabia salfiti", "https://rabiasalfiti.com/",
-     "Danke für den Holzschnitt auf Leinwand, eigens für Raum gemacht.", "rabiasalfiti.com"),
+     "Holzschnitt auf Leinwand, eigens für Raum gemacht.", "rabiasalfiti.com"),
     ("dahlia_barakat", "dahlia barakat", "https://instagram.com/dahlias.cloud",
-     "Danke für den Druck auf Hanf aus einem Projekt, das die Arbeit und den Kampf von Bäuerinnen und Bauern im Südlibanon archiviert.", "@dahlias.cloud"),
+     "Druck auf Hanf aus einem Projekt, das die Arbeit und den Kampf von Bäuerinnen und Bauern im Südlibanon archiviert.", "@dahlias.cloud"),
 ]
 
 # the text of the wir page. one entry per paragraph. an empty line stands between them on the page
@@ -105,20 +110,19 @@ WIR = [
     "aufbauen. Mit Amjad entstand eine Küche, aus der richtig gutes Essen kommt.",
 ]
 
-# A notice at the top of the first page, above the opening hours. "" = no notice.
-# It gets a star before and after it. Each star is tied to its neighbour word, so it never stands alone on a line.
-# A day number is tied to its month in the same way ("4. Januar" is never split over two lines).
+# A notice on the first page, under the opening hours. "" = no notice.
+# A day number is tied to its month ("4. Januar" is never split over two lines).
 NOTICE = "Winterpause 22.12. bis 4.1."
 NOTICE_LINES = ""
 if NOTICE:
     tied = re.sub("([0-9]+[.]) ", lambda m: m.group(1) + "&nbsp;", escape(NOTICE))
-    NOTICE_LINES = "*&nbsp;" + tied + "&nbsp;*<br>\n<br>\n"
+    NOTICE_LINES = tied + "<br>\n<br>\n"
 
 START = f"""<br>
-{NOTICE_LINES}Dienstag bis Freitag, 11 bis 17 Uhr<br>
+Dienstag bis Freitag, 11 bis 17 Uhr<br>
 Samstag, 11 bis 18 Uhr<br>
 <br>
-<a href="{escape(MAP)}">Schönhauser Allee 56</a><br>
+{NOTICE_LINES}<a href="{escape(MAP)}">Schönhauser Allee 56</a><br>
 <br>
 ig: <a href="{INSTAGRAM}">@olliesberlin</a>"""
 
@@ -275,7 +279,8 @@ def page(path, face, open_word, body, about="", style=""):
     fetching = f'\n<script src="{up}prefetch.js"></script>\n' if PREFETCH else ""
     # a page with an open picture in its list also loads scroll.js, which brings that picture into view on a phone
     scrolling = f'\n<script src="{up}scroll.js"></script>' if '<div class="pic">' in body else ""
-    classes = " ".join(c for c in [f"font-{FONT}" if FONT else "", f"size-{SIZE}" if SIZE else "",
+    classes = " ".join(c for c in [f"menu-{MENU_FONT}" if MENU_FONT else "", f"text-{TEXT_FONT}" if TEXT_FONT else "",
+                                   f"case-{CASE}" if CASE else "", f"size-{SIZE}" if SIZE else "",
                                    f"wide-{WIDE_PHONE}" if WIDE_PHONE and WIDE_PHONE != SIZE else ""] if c)
     font = f' class="{classes}"' if classes else ""
     own = f"\n<style>{style}</style>" if style else ""

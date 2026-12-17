@@ -39,14 +39,18 @@ the try-menu:  the two lines at the bottom right ("font: full, menu, plain", "si
                are only for trying things out. all of it is in one file, site/try.js,
                and every page has one line that loads it.
                the font choice is kept in the browser and also written behind the links
-               (like karte/#font=full), because some browsers keep nothing
+               (like karte/#menu=play&text=sans), because some browsers keep nothing
                between pages that are opened from a folder.
                to switch it off: set TRY = False at the top of build.py and run it again.
                every page then shows what build.py says:
                  - pictures: START_SHOWN and WIR_SHOWN ("" = no picture)
-                 - font: FONT at the top of build.py. "" = typewriter everywhere
-                   (what a visitor sees now, "plain" in the try-menu), "menu" = playfair
-                   in the first line, "full" = playfair everywhere.
+                 - fonts: MENU_FONT (first line) and TEXT_FONT (all other text) at the top
+                   of build.py. "" = typewriter (what a visitor sees now, "mono" in the
+                   try-menu), "play" = playfair display, "sans" (text only) = the plain
+                   font the phone or computer already has.
+                 - capitals in the first line: CASE. "" = small letters (now, "lower" in the
+                   try-menu), "title" = every word starts with a capital, "upper" = all
+                   capitals, a fifth smaller.
                  - size: SIZE at the top of build.py. 2 = what a visitor sees now ("+2" in the
                    try-menu). 0 = the first, smaller size. 4 = another 2pt bigger.
                    line heights and margins grow with it.

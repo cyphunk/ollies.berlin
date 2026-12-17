@@ -7,11 +7,15 @@
 
 /* fonts and sizes in one place. everything is small, only the first line is big */
 html {
-  --font: "Courier New", Courier, monospace;
+  --mono: "Courier New", Courier, monospace;
+  --play: "Playfair Display", Didot, "Bodoni MT", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: var(--mono);                   /* all text */
+  --menufont: var(--mono);               /* the first line */
   --plus: 0pt;                           /* added to every font size and line height. see "size" below */
   --small: calc(12px + var(--plus));  --line: calc(21px + var(--plus));          /* all text, and its line height */
   --big: calc(18px + var(--plus));    --bigline: calc(22px + var(--plus));       /* the first line */
-  --menufont: var(--font);  --menusmall: var(--small);
+  --menusmall: calc(12px + var(--plus));                                         /* the open word in the first line */
   --space: calc((12px + var(--plus)) * 0.6);     /* one letter of the typewriter text. margins are counted in these */
   background: #fdfcfa;
 }
@@ -28,18 +32,33 @@ html {
    while try.js is in use it takes the class away and does the same itself, so that its menu shows the right size */
 @media (min-width: 402px) and (max-width: 600px) { .wide-3 { --plus: 3pt; }  .wide-4 { --plus: 4pt; } }
 
-/* the other font, playfair display.
-   <html class="font-menu"> = only the first line. it is 4pt bigger there and its letters stand a little further apart.
-   <html class="font-full"> = the same first line, and the rest of the text in playfair too, at 14px
-   (playfair looks smaller than the typewriter font). line height and margins stay as they are.
-   FONT in build.py writes one of these classes into <html>. try.js can swap it */
-.font-full, .font-menu {
-  --play: "Playfair Display", Didot, "Bodoni MT", Georgia, serif;
+/* the other fonts. without a class everything is in the typewriter font.
+   <html class="menu-play"> = the first line in playfair display. it is 4pt bigger there and its letters
+                              stand a little further apart.
+   <html class="text-play"> = all other text in playfair, at 14px (playfair looks smaller than the typewriter font).
+   <html class="text-sans"> = all other text in the plain font the phone or computer already has
+                              (Roboto on Android, San Francisco on iPhone and Mac, Segoe on Windows).
+   line heights and margins stay as they are. MENU_FONT and TEXT_FONT in build.py write these classes
+   into <html>. try.js can swap them */
+.menu-play {
   --menufont: var(--play);  --menusmall: calc(12px + 4pt + var(--plus));
   --big: calc(18px + 4pt + var(--plus));  --bigline: calc(22px + 4pt + var(--plus));
 }
-.font-full { --font: var(--play);  --small: calc(14px + var(--plus)); }
-.font-full nav, .font-full i, .font-menu nav, .font-menu i { letter-spacing: 0.04em; }
+.menu-play nav, .menu-play i { letter-spacing: 0.04em; }
+.text-play { --font: var(--play);  --small: calc(14px + var(--plus)); }
+.text-sans { --font: var(--sans);  --small: calc(12px + var(--plus)); }
+
+/* capitals in the first line. without a class it is written in small letters, as it stands in build.py.
+   <html class="case-title"> = every word starts with a capital (Ollie's Karte Wir <3).
+   <html class="case-upper"> = all capitals, a fifth smaller. the line height stays, so nothing under it moves.
+   CASE in build.py writes the class. try.js can swap it.
+   the <i> spacers get the same, so the text under the first line still starts under the right word */
+.case-title nav, .case-title i { text-transform: capitalize; }
+/* the small open word follows its invisible copy without a space, so the browser takes it for the middle
+   of a word and leaves it small. its first letter is made a capital on its own */
+.case-title .on a::first-letter { text-transform: uppercase; }
+.case-upper nav, .case-upper i { text-transform: uppercase; font-size: calc(var(--big) * 0.8); }
+.case-upper .on a { font-size: calc(var(--menusmall) * 0.8); }
 
 /* the whole page starts two spaces in from the left edge */
 body { margin: 0 0 0 calc(2 * var(--space)); color: #161514; font: var(--small)/var(--line) var(--font); }

@@ -2,14 +2,18 @@
 //
 // A small menu at the bottom right of every page, only for trying things out:
 //
-//   font:  full, menu, plain   playfair display on the whole page, or in the first line only, or plain typewriter everywhere
-//   size:  +0, +2, +3, +4      all text as it is, or 2pt, 3pt or 4pt bigger
-//   image: none, img1, img2    a picture for the first page and for wir
+//   menu:       mono, playfair          the font of the first line (ollie's karte wir <3)
+//   menu case:  lower, Camel, UPPER     the first line in small letters, with a capital at the start of
+//                                       every word, or all in capitals (then a fifth smaller)
+//   text:       mono, playfair, sans    the font of all other text. sans = the plain font the phone or
+//                                       computer already has (Roboto on Android, San Francisco on Apple)
+//   size:       +0, +2, +3, +4          all text as it is, or 2pt, 3pt or 4pt bigger
+//   image:      none, img1, img2        a picture for the first page and for wir
 //
 // What you pick is kept in the browser (localStorage), so it stays while you click from page to page.
 // Some browsers keep nothing between pages that are opened from a folder (not from a web server).
-// So the font is also written behind every link of the page, like karte/#font=full,
-// and the next page reads it from its own address.
+// So the picks are also written behind every link of the page, like karte/#menu=play&case=upper,
+// and the next page reads them from its own address.
 //
 // TO SWITCH IT OFF: set TRY = False in build.py and run it again. Every page then loses its one
 // <script src="try.js"> line and shows what is set in build.py. Then this file can be deleted.
@@ -21,33 +25,43 @@
   function get(key) { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } }
   function set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
-  // ---------------------------------------------------------------- font and size
-  // font: 'full' = playfair everywhere, 'menu' = playfair in the first line only, 'plain' = typewriter everywhere.
+  // ---------------------------------------------------------------- fonts, capitals and size
+  // menu: 'mono' or 'play'. text: 'mono', 'play' or 'sans'. case: 'lower', 'title' or 'upper'.
   // size: '0' = as it is, '2' = all text 2pt bigger, '3' = 3pt bigger, '4' = 4pt bigger.
-  // the looks themselves are in style.css (.font-full, .font-menu, .size-2, .size-4)
+  // the looks themselves are in style.css (.menu-play, .text-play, .text-sans, .case-title, .case-upper, .size-2 ...)
 
   var built = html.className;                                       // what build.py wrote into <html>
-  var normalFont = (/font-(\w+)/.exec(built) || [0, 'plain'])[1];   // FONT in build.py
-  var normalSize = (/size-(\d)/.exec(built) || [0, '0'])[1];        // SIZE in build.py
+  function from(re, none) { return (re.exec(built) || [0, none])[1]; }
+  // what a visitor sees without a pick: MENU_FONT, TEXT_FONT, CASE and SIZE in build.py
+  var normal = { menu: from(/menu-(\w+)/, 'mono'), text: from(/text-(\w+)/, 'mono'),
+                 'case': from(/case-(\w+)/, 'lower'), size: from(/size-(\d)/, '0') };
   // WIDE_PHONE in build.py: on a wide phone the normal size is a bigger one. the same widths as in style.css
   var wide = (/wide-(\d)/.exec(built) || [])[1];
-  if (wide && window.matchMedia && matchMedia('(min-width: 402px) and (max-width: 600px)').matches) normalSize = wide;
-  var font = (/font=(\w+)/.exec(location.hash) || [])[1] || get('ollies_font_pick') || normalFont;
-  var size = (/size=(\d)/.exec(location.hash) || [])[1] || get('ollies_size_pick_2') || normalSize;
-  if (font != 'full' && font != 'menu' && font != 'plain') font = normalFont;
-  if (size != '0' && size != '2' && size != '3' && size != '4') size = normalSize;
+  if (wide && window.matchMedia && matchMedia('(min-width: 402px) and (max-width: 600px)').matches) normal.size = wide;
 
-  function showFont() {
-    html.className = (font == 'plain' ? '' : 'font-' + font) + (size == '0' ? '' : ' size-' + size);
+  var allowed = { menu: ['mono', 'play'], text: ['mono', 'play', 'sans'],
+                  'case': ['lower', 'title', 'upper'], size: ['0', '2', '3', '4'] };
+  var pick = {};
+  for (var k in allowed) {
+    var v = (new RegExp('[#&]' + k + '=(\\w+)').exec(location.hash) || [])[1] || get('ollies_pick_' + k) || normal[k];
+    pick[k] = allowed[k].indexOf(v) >= 0 ? v : normal[k];
   }
-  showFont();                       // right away, so the page does not flicker
+
+  function showLook() {
+    var c = [];
+    if (pick.menu != 'mono') c.push('menu-' + pick.menu);
+    if (pick.text != 'mono') c.push('text-' + pick.text);
+    if (pick['case'] != 'lower') c.push('case-' + pick['case']);
+    if (pick.size != '0') c.push('size-' + pick.size);
+    html.className = c.join(' ');
+  }
+  showLook();                       // right away, so the page does not flicker
 
   // write the picks behind every link to another page of this site (not behind links to other sites),
-  // like karte/#font=menu&size=2
-  function fontIntoLinks() {
+  // like karte/#menu=play&size=2. only what differs from build.py
+  function picksIntoLinks() {
     var picks = [];
-    if (font != normalFont) picks.push('font=' + font);
-    if (size != normalSize) picks.push('size=' + size);
+    for (var k in allowed) if (pick[k] != normal[k]) picks.push(k + '=' + pick[k]);
     var tail = picks.length ? '#' + picks.join('&') : '';
     var links = document.querySelectorAll('a[href]');
     for (var n = 0; n < links.length; n++) {
@@ -58,9 +72,8 @@
     try { history.replaceState(null, '', location.pathname + location.search + tail); } catch (e) {}
   }
 
-  // only a real pick is kept, so a new normal font or size in build.py shows up
-  function pickFont(name) { font = name; set('ollies_font_pick', font); showFont(); fontIntoLinks(); }
-  function pickSize(name) { size = name; set('ollies_size_pick_2', size); showFont(); fontIntoLinks(); }
+  // only a real pick is kept, so a new normal setting in build.py shows up
+  function choose(k, v) { pick[k] = v; set('ollies_pick_' + k, v); showLook(); picksIntoLinks(); }
 
   // ---------------------------------------------------------------- picture
   // only the first page and wir have a <div class="pic choice">. '0' = none, '1' = img1, '2' = img2 ...
@@ -122,18 +135,19 @@
     }
     menu.innerHTML = '';
 
-    line(menu, 'font', [
-      link('full', font == 'full', function () { pickFont('full'); }),
-      link('menu', font == 'menu', function () { pickFont('menu'); }),
-      link('plain', font == 'plain', function () { pickFont('plain'); })
-    ]);
-
-    line(menu, 'size', [
-      link('+0', size == '0', function () { pickSize('0'); }),
-      link('+2', size == '2', function () { pickSize('2'); }),
-      link('+3', size == '3', function () { pickSize('3'); }),
-      link('+4', size == '4', function () { pickSize('4'); })
-    ]);
+    // one line each. the words are the choices, the one in use is not crossed out
+    // [what is picked, the word shown before the choices, the choices]
+    var lines = [['menu', 'menu', [['mono', 'mono'], ['playfair', 'play']]],
+                 ['case', 'menu case', [['lower', 'lower'], ['Camel', 'title'], ['UPPER', 'upper']]],
+                 ['text', 'text', [['mono', 'mono'], ['playfair', 'play'], ['sans', 'sans']]],
+                 ['size', 'size', [['+0', '0'], ['+2', '2'], ['+3', '3'], ['+4', '4']]]];
+    for (var l = 0; l < lines.length; l++) (function (k, label, choices) {
+      var links = [];
+      for (var n = 0; n < choices.length; n++) (function (word, v) {
+        links.push(link(word, pick[k] == v, function () { choose(k, v); }));
+      })(choices[n][0], choices[n][1]);
+      line(menu, label, links);
+    })(lines[l][0], lines[l][1], lines[l][2]);
 
     if (box) {
       var links = [link('none', pic == '0', function () { pic = '0'; set(picKey, pic); showPic(); })];
@@ -152,7 +166,7 @@
       pic = get(picKey) || box.getAttribute('data-shown');     // nothing picked yet: what the page shows anyway
       showPic();
     }
-    fontIntoLinks();
+    picksIntoLinks();
     draw();
   });
 })();
