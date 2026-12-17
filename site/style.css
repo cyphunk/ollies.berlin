@@ -44,10 +44,10 @@ html {
   --menufont: var(--play);  --menusmall: calc(12px + 4pt + var(--plus));
   --big: calc(18px + 4pt + var(--plus));  --bigline: calc(22px + 4pt + var(--plus));
 }
-/* in playfair the space between the words of the first line is twice as wide: one space is about 0.29em
-   (0.25em, plus the 0.04em letter spacing), and word-spacing adds the same again. the invisible <i> copies
+/* in playfair the space between the words of the first line is 1.4 times as wide: one space is about 0.29em
+   (0.25em, plus the 0.04em letter spacing), and word-spacing adds 0.4 of that (0.12em). the invisible <i> copies
    get it too, so the lists still start under their word */
-.menu-play nav, .menu-play i { letter-spacing: 0.04em; word-spacing: 0.29em; }
+.menu-play nav, .menu-play i { letter-spacing: 0.04em; word-spacing: 0.12em; }
 .text-play { --font: var(--play);  --small: calc(14px + var(--plus)); }
 .text-sans { --font: var(--sans);  --small: calc(12px + var(--plus)); }
 
