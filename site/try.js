@@ -110,17 +110,18 @@
     menu.appendChild(div);
   }
 
-  // the menu shows fully for 5 seconds, then becomes half see-through.
-  // with the mouse over it (or after a tap on a phone) it is fully there again
+  // the menu is see-through (0.3) from the start. with the mouse over it it is fully there,
+  // and after a tap on a phone it stays fully there for 5 seconds, then is see-through again
   function fade(menu) {
     var timer;
     function full() { clearTimeout(timer); menu.style.opacity = '1'; }
     function later() { clearTimeout(timer); timer = setTimeout(function () { menu.style.opacity = '0.3'; }, 5000); }
+    menu.style.opacity = '0.3';                    // before the transition is set, so it does not fade in on load
     menu.style.transition = 'opacity 0.6s';
-    menu.addEventListener('mouseenter', full);
-    menu.addEventListener('mouseleave', function () { clearTimeout(timer); menu.style.opacity = '0.3'; });
+    // a phone also says "mouse over" when tapped, and never "mouse away". so only a real mouse counts here
+    menu.addEventListener('pointerenter', function (e) { if (e.pointerType == 'mouse') full(); });
+    menu.addEventListener('pointerleave', function (e) { if (e.pointerType == 'mouse') { clearTimeout(timer); menu.style.opacity = '0.3'; } });
     menu.addEventListener('touchstart', function () { full(); later(); }, { passive: true });
-    full(); later();
   }
 
   function draw() {
