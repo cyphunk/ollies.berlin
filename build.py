@@ -23,9 +23,9 @@ TRY = True
 #                             (Roboto on Android, San Francisco on iPhone and Mac, Segoe on Windows)
 # CASE, the first line:       ""  = small letters, as written,  "title" = every word starts with a capital,
 #                             "upper" = all capitals, 1pt smaller
-MENU_FONT = ""
-TEXT_FONT = ""
-CASE = ""
+MENU_FONT = "play"
+TEXT_FONT = "sans"
+CASE = "upper"
 
 # The size of all text. 0 = the first, smaller size, 2 = everything 2pt bigger (what a visitor sees),
 # 4 = everything 4pt bigger.

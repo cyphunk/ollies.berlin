@@ -35,7 +35,7 @@ pictures:      a real photo replaces a placeholder under the same file name
                the wir picture comes under the text and starts 3 lines before it ends
                (the 3 is in WIR_STYLE too).
 
-the try-menu:  the two lines at the bottom right ("font: full, menu, plain", "size: +0, +2, +4" and "image: none, img1, img2")
+the try-menu:  the lines at the bottom right ("menu", "menu case", "text", "size" and "image")
                are only for trying things out. all of it is in one file, site/try.js,
                and every page has one line that loads it.
                the font choice is kept in the browser and also written behind the links
@@ -45,12 +45,12 @@ the try-menu:  the two lines at the bottom right ("font: full, menu, plain", "si
                every page then shows what build.py says:
                  - pictures: START_SHOWN and WIR_SHOWN ("" = no picture)
                  - fonts: MENU_FONT (first line) and TEXT_FONT (all other text) at the top
-                   of build.py. "" = typewriter (what a visitor sees now, "mono" in the
-                   try-menu), "play" = playfair display, "sans" (text only) = the plain
-                   font the phone or computer already has.
-                 - capitals in the first line: CASE. "" = small letters (now, "lower" in the
+                   of build.py. "" = typewriter ("mono" in the try-menu), "play" = playfair
+                   display, "sans" (text only) = the plain font the phone or computer
+                   already has. a visitor sees now: playfair in the first line, sans text.
+                 - capitals in the first line: CASE. "" = small letters ("lower" in the
                    try-menu), "title" = every word starts with a capital, "upper" = all
-                   capitals, 1pt smaller.
+                   capitals, 1pt smaller (what a visitor sees now).
                  - size: SIZE at the top of build.py. 2 = what a visitor sees now ("+2" in the
                    try-menu). 0 = the first, smaller size. 4 = another 2pt bigger.
                    line heights and margins grow with it.
