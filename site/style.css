@@ -8,7 +8,7 @@
 /* fonts and sizes in one place. everything is small, only the first line is big */
 html {
   --mono: "Courier New", Courier, monospace;
-  --play: "Playfair Display", Didot, "Bodoni MT", Georgia, serif;
+  --play: "Playfair Display", Didot, Georgia, "Bodoni MT", serif;   /* if playfair has not loaded: Didot on Apple, Georgia on Windows, Noto Serif on Android */
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font: var(--mono);                   /* all text */
   --menufont: var(--mono);               /* the first line */
