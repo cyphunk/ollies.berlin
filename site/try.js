@@ -102,10 +102,10 @@
   function fade(menu) {
     var timer;
     function full() { clearTimeout(timer); menu.style.opacity = '1'; }
-    function later() { clearTimeout(timer); timer = setTimeout(function () { menu.style.opacity = '0.5'; }, 5000); }
+    function later() { clearTimeout(timer); timer = setTimeout(function () { menu.style.opacity = '0.3'; }, 5000); }
     menu.style.transition = 'opacity 0.6s';
     menu.addEventListener('mouseenter', full);
-    menu.addEventListener('mouseleave', function () { clearTimeout(timer); menu.style.opacity = '0.5'; });
+    menu.addEventListener('mouseleave', function () { clearTimeout(timer); menu.style.opacity = '0.3'; });
     menu.addEventListener('touchstart', function () { full(); later(); }, { passive: true });
     full(); later();
   }
