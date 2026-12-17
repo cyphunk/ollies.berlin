@@ -48,6 +48,9 @@ html {
    (0.25em, plus the 0.04em letter spacing), and word-spacing adds 0.4 of that (0.12em). the invisible <i> copies
    get it too, so the lists still start under their word */
 .menu-play nav, .menu-play i { letter-spacing: 0.04em; word-spacing: 0.12em; }
+/* playfair writes numbers the old way, so the 3 of <3 hangs below the line. its level numbers ("lining")
+   sit on the line like the < */
+.menu-play nav, .menu-play i { font-variant-numeric: lining-nums; }
 .text-play { --font: var(--play);  --small: calc(14px + var(--plus)); }
 .text-sans { --font: var(--sans);  --small: calc(12px + var(--plus)); }
 
