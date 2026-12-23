@@ -53,7 +53,7 @@ EMAIL = "hello@ollies.berlin"
 #        ollie.png, the same drawing with a lot of empty space around the dog, is not used any more.
 PHONE = {}
 START_PICS = ["innen.jpg"]
-START_SHOWN = ""
+START_SHOWN = "innen.jpg"
 WIR_PICS = ["ollie_phone.png", "sofa.jpg"]
 WIR_SHOWN = "ollie_phone.png"
 
