@@ -72,7 +72,9 @@ DISH_PICS = {
 }
 # The one a visitor sees. A dish that is not listed here shows <name>.jpg.
 DISH_SHOWN = {
-    "backfisch": "backfisch_2.jpg",
+    "rinderbacken": "rinderbacken_2.jpg",
+    "backfisch": "backfisch_3.jpg",
+    "veganes_cheesesteak": "veganes_cheesesteak_2.jpg",
 }
 
 # file name, name in the list, description (may be empty), has a photo, face in the tab title
