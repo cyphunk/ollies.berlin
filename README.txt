@@ -34,6 +34,13 @@ pictures:      a real photo replaces a placeholder under the same file name
                on a phone too they sit in the middle of the screen ("mid" in style.css).
                the wir picture comes under the text and starts 3 lines before it ends
                (the 3 is in WIR_STYLE too).
+               more than one picture for a dish: DISH_PICS in build.py lists the files
+               (in site/karte), DISH_SHOWN says which one a visitor sees. the others stay
+               in the folder and can be looked at with "image" in the try-menu.
+               a film is a small .mp4 without sound that plays again and again, with a
+               .jpg of the same name as its still picture (veganes_cheesesteak_film).
+               a .webp can be a row of stills (veganes_cheesesteak_stopmotion).
+               the first page has two to choose from: innen.jpg and aussen.jpg (START_PICS).
 
 the try-menu:  the lines at the bottom right ("menu", "menu case", "text", "size" and "image")
                are only for trying things out. all of it is in one file, site/try.js,
@@ -43,7 +50,7 @@ the try-menu:  the lines at the bottom right ("menu", "menu case", "text", "size
                between pages that are opened from a folder.
                to switch it off: set TRY = False at the top of build.py and run it again.
                every page then shows what build.py says:
-                 - pictures: START_SHOWN and WIR_SHOWN ("" = no picture)
+                 - pictures: START_SHOWN and WIR_SHOWN ("" = no picture), DISH_SHOWN
                  - fonts: MENU_FONT (first line) and TEXT_FONT (all other text) at the top
                    of build.py. "" = typewriter ("mono" in the try-menu), "play" = playfair
                    display, "sans" (text only) = the plain font the phone or computer

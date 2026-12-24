@@ -8,7 +8,8 @@
 //   text:       mono, playfair, sans    the font of all other text. sans = the plain font the phone or
 //                                       computer already has (Roboto on Android, San Francisco on Apple)
 //   size:       +0, +2, +3, +4          all text as it is, or 2pt, 3pt or 4pt bigger
-//   image:      none, img1, img2        a picture for the first page and for wir
+//   image:      none, img1, img2 ...    a picture for the first page and for wir, and the other pictures
+//                                       of a dish that has more than one (DISH_PICS in build.py)
 //
 // What you pick is kept in the browser (localStorage), so it stays while you click from page to page.
 // Some browsers keep nothing between pages that are opened from a folder (not from a web server).
@@ -76,17 +77,33 @@
   function choose(k, v) { pick[k] = v; set('ollies_pick_' + k, v); showLook(); picksIntoLinks(); }
 
   // ---------------------------------------------------------------- picture
-  // only the first page and wir have a <div class="pic choice">. '0' = none, '1' = img1, '2' = img2 ...
+  // the first page and wir have a <div class="pic choice">, and a dish with more than one picture has a
+  // <div class="pic" data-pics="...">. '0' = none, '1' = img1, '2' = img2 ...
 
   var box, pics = [], phonePics = [], picKey = 'ollies_pic_' + location.pathname, pic = '0';
 
+  // a photo, or a film (.mp4) that plays without sound, again and again. the same lines as picture() in build.py
+  function tag(file, alt) {
+    if (/\.mp4$/.test(file))
+      return '<video src="' + file + '" poster="' + file.replace(/\.mp4$/, '.jpg') + '" autoplay muted loop playsinline' +
+             ' aria-label="' + alt + '"></video>';
+    return '<img src="' + file + '" alt="' + alt + '">';
+  }
+
   function showPic() {
     var n = parseInt(pic, 10) - 1, file = pics[n], phone = phonePics[n];
-    var img = file ? '<img src="' + file + '" alt="">' : '';
+    var img = file ? tag(file, box.getAttribute('data-alt') || '') : '';
     if (file && phone && phone != '-')      // a second file that phones show instead (PHONE in build.py)
       img = '<picture><source media="(max-width: 600px)" srcset="' + phone + '">' + img + '</picture>';
     box.hidden = !file;
     box.innerHTML = img;
+    var film = box.querySelector('video');
+    if (film) { film.muted = true; var p = film.play(); if (p && p['catch']) p['catch'](function () {}); }
+    // a dish page has scroll.js, which brings the picture into view on a phone. tell it about the new one
+    if (window.showPicture) {
+      window.picture = box.querySelector('img, video');
+      if (window.picture) window.picture.addEventListener(film ? 'loadeddata' : 'load', window.showPicture);
+    }
   }
 
   // ---------------------------------------------------------------- the menu
@@ -160,12 +177,14 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    box = document.querySelector('.pic.choice');
+    box = document.querySelector('.pic[data-pics]');
     if (box) {
       pics = box.getAttribute('data-pics').split(' ');
       phonePics = (box.getAttribute('data-phone') || '').split(' ');
-      pic = get(picKey) || box.getAttribute('data-shown');     // nothing picked yet: what the page shows anyway
-      showPic();
+      var shown = box.getAttribute('data-shown');
+      pic = get(picKey) || shown;                              // nothing picked yet: what the page shows anyway
+      if (parseInt(pic, 10) > pics.length) pic = shown;        // a pick for a picture that is not there any more
+      if (pic != shown) showPic();                             // only if another one was picked: the page's own stays untouched
     }
     picksIntoLinks();
     draw();

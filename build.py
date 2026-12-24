@@ -52,10 +52,26 @@ EMAIL = "hello@ollies.berlin"
 #        not in use now: the dog drawing ollie_phone.png (cut close around the dog) is shown on every screen.
 #        ollie.png, the same drawing with a lot of empty space around the dog, is not used any more.
 PHONE = {}
-START_PICS = ["innen.jpg"]
+START_PICS = ["innen.jpg", "aussen.jpg"]
 START_SHOWN = "innen.jpg"
 WIR_PICS = ["ollie_phone.png", "sofa.jpg"]
 WIR_SHOWN = "ollie_phone.png"
+
+# More pictures for a dish, to choose from in the try-menu (img1, img2, ...). The files are in site/karte.
+# A dish that is not listed here has only its own picture, <name>.jpg. No file is deleted when another one is shown.
+# A film is written as "<file>.mp4". It plays without sound, again and again. "<file>.jpg" next to it is a still
+# picture: it shows until the film has arrived, and it stays if a phone does not start films by itself.
+# A ".webp" file can be a row of still pictures that follow each other (stop motion). It is used like a photo.
+DISH_PICS = {
+    "rinderbacken": ["rinderbacken.jpg", "rinderbacken_2.jpg", "rinderbacken_3.jpg"],
+    "backfisch": ["backfisch.jpg", "backfisch_2.jpg", "backfisch_3.jpg"],
+    "veganes_cheesesteak": ["veganes_cheesesteak.jpg", "veganes_cheesesteak_2.jpg",
+                            "veganes_cheesesteak_film.mp4", "veganes_cheesesteak_stopmotion.webp"],
+}
+# The one a visitor sees. A dish that is not listed here shows <name>.jpg.
+DISH_SHOWN = {
+    "backfisch": "backfisch_2.jpg",
+}
 
 # file name, name in the list, description (may be empty), has a photo, face in the tab title
 # a line with an empty file name starts a new group. the word is not shown: there is just an empty line
@@ -223,13 +239,14 @@ def gap(open_word):
     return "<i>" + escape(" ".join(left) + " ", quote=False) + "</i>"
 
 
-def small_list(items, open_item, note="", pic="", mid=False):
+def small_list(items, open_item, note="", pic="", mid=False, more=""):
     """The small list. Links are crossed out by the style. The open item is plain text, not a link.
     note is a line of text shown right under the open item.
     pic is the picture of the open item. It is written right after the open item and its note:
     on a computer the style lifts it into the middle of the window,
     on a phone it opens there, inside the list, right under the name, and the note lies on top of it.
-    mid: on a phone too the picture stays in the middle of the screen and the list is not pushed down."""
+    mid: on a phone too the picture stays in the middle of the screen and the list is not pushed down.
+    more: the other pictures to choose from in the try-menu, written into the picture's <div> (see DISH_PICS)."""
     lines = []
     for name, label, *_ in items:
         if not name:                      # a new group: an empty line, but not before the first one
@@ -242,7 +259,7 @@ def small_list(items, open_item, note="", pic="", mid=False):
                 line += f'<br>\n<span class="note{over}"><span>{escape(note, quote=False)}</span></span>'
             if pic:
                 cls = "pic mid" if mid else "pic"
-                line += f'\n<div class="{cls}">{pic}</div>'
+                line += f'\n<div class="{cls}"{more}>{pic}</div>'
             lines.append(line)
         else:
             lines.append(f'<a href="{name}.html">{escape(label)}</a>')
@@ -254,6 +271,14 @@ def under(open_word, inner):
     return f'<div class="row">{gap(open_word)}<div>\n{inner}\n</div></div>'
 
 
+def picture(file, alt=""):
+    """A photo, or a film (.mp4) that plays without sound, again and again. try.js writes the same lines."""
+    if file.endswith(".mp4"):
+        return (f'<video src="{file}" poster="{file[:-4]}.jpg" autoplay muted loop playsinline'
+                f' aria-label="{alt}"></video>')
+    return f'<img src="{file}" alt="{alt}">'
+
+
 def choice(pics, shown, mid=False):
     """The picture of the first page or of wir. try.js can swap it for one of the others in pics.
     mid: on a phone too the picture stays in the middle of the screen (see "mid" in style.css)."""
@@ -261,7 +286,7 @@ def choice(pics, shown, mid=False):
     if shown and shown in PHONE:        # a second file for phones
         img = f'<picture><source media="(max-width: 600px)" srcset="{PHONE[shown]}"><img src="{shown}" alt=""></picture>'
     elif shown:
-        img = f'<img src="{shown}" alt="">'
+        img = picture(shown)
     hidden = "" if shown else " hidden"
     n = pics.index(shown) + 1 if shown else 0
     phone = " ".join(PHONE.get(f, "-") for f in pics)
@@ -278,7 +303,7 @@ def page(path, face, open_word, body, about="", style=""):
     trying = f'\n<script src="{up}try.js"></script>' if TRY else ""
     fetching = f'\n<script src="{up}prefetch.js"></script>\n' if PREFETCH else ""
     # a page with an open picture in its list also loads scroll.js, which brings that picture into view on a phone
-    scrolling = f'\n<script src="{up}scroll.js"></script>' if '<div class="pic">' in body else ""
+    scrolling = f'\n<script src="{up}scroll.js"></script>' if '<div class="pic">' in body or '<div class="pic" ' in body else ""
     classes = " ".join(c for c in [f"menu-{MENU_FONT}" if MENU_FONT else "", f"text-{TEXT_FONT}" if TEXT_FONT else "",
                                    f"case-{CASE}" if CASE else "", f"size-{SIZE}" if SIZE else "",
                                    f"wide-{WIDE_PHONE}" if WIDE_PHONE and WIDE_PHONE != SIZE else ""] if c)
@@ -359,7 +384,7 @@ function fetchInOrder(files) {
 
 // a phone can ask to save data. then the photos are left out and only the pages are fetched
 function withoutPhotos(files) {
-  return files.filter(function (file) { return !/\\.(jpg|png)$/.test(file); });
+  return files.filter(function (file) { return !/\\.(jpg|png|webp|mp4)$/.test(file); });
 }
 
 // start only when this page is completely there and has had a moment to settle, so it is never slowed down
@@ -390,8 +415,9 @@ def write_prefetch():
     for name, label, text, photo, face in KARTE:
         if name:
             karte.append(f"karte/{name}.html")
-            if photo:
-                karte.append(f"karte/{name}.jpg")
+            if photo:      # the picture a visitor sees. of a film only its still picture: the film itself is big
+                shown = DISH_SHOWN.get(name, name + ".jpg")
+                karte.append("karte/" + (shown[:-4] + ".jpg" if shown.endswith(".mp4") else shown))
 
     herz = []
     for name, *_ in HERZ:
@@ -420,8 +446,13 @@ def build():
         if not name:
             continue
         # the description and the picture go into the list, under the name
-        pic = f'<img src="{name}.jpg" alt="{escape(label)}">' if photo else ""
-        page(f"karte/{name}.html", face, "karte", under("karte", small_list(KARTE, name, text, pic)))
+        shown = DISH_SHOWN.get(name, name + ".jpg")
+        pic = picture(shown, escape(label)) if photo else ""
+        more = ""
+        if photo and name in DISH_PICS:        # other pictures of this dish, for the try-menu
+            pics = DISH_PICS[name]
+            more = f' data-pics="{" ".join(pics)}" data-shown="{pics.index(shown) + 1}" data-alt="{escape(label)}"'
+        page(f"karte/{name}.html", face, "karte", under("karte", small_list(KARTE, name, text, pic, more=more)))
 
     # wir
     # the text drops down under its word, like a list. the picture sits in the middle, behind the text

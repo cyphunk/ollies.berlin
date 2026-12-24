@@ -8,11 +8,11 @@
 // Only the pages with a picture that opens inside a list load this file: the dish pages.
 // build.py does not touch it.
 
-var picture = document.querySelector('.pic img');
+var picture = document.querySelector('.pic img, .pic video');     // a photo, or a film
 
 function showPicture() {
   picture.scrollIntoView({ block: 'nearest' });
 }
 
-if (picture.complete) showPicture();     // the picture is there already
-else picture.onload = showPicture;       // or as soon as it has arrived
+if (picture.complete || picture.readyState > 0) showPicture();           // the picture is there already
+else picture.onload = picture.onloadedmetadata = showPicture;            // or as soon as it has arrived

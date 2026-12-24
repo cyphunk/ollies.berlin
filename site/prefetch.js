@@ -21,7 +21,7 @@ var KARTE = [
   "karte/schweinenacken.html",
   "karte/schweinenacken.jpg",
   "karte/backfisch.html",
-  "karte/backfisch.jpg",
+  "karte/backfisch_2.jpg",
   "karte/veganes_cheesesteak.html",
   "karte/veganes_cheesesteak.jpg",
   "karte/haehnchenkroketten.html",
@@ -79,7 +79,7 @@ function fetchInOrder(files) {
 
 // a phone can ask to save data. then the photos are left out and only the pages are fetched
 function withoutPhotos(files) {
-  return files.filter(function (file) { return !/\.(jpg|png)$/.test(file); });
+  return files.filter(function (file) { return !/\.(jpg|png|webp|mp4)$/.test(file); });
 }
 
 // start only when this page is completely there and has had a moment to settle, so it is never slowed down

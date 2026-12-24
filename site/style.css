@@ -70,7 +70,7 @@ html {
 body { margin: 0 0 0 calc(2 * var(--space)); color: #161514; font: var(--small)/var(--line) var(--font); }
 
 a { color: #161514; }
-img { max-width: 100%; height: auto; border: 0; display: block; }
+img, video { max-width: 100%; height: auto; border: 0; display: block; }
 
 /* the first line.
    <i> is an invisible spacer. it keeps the room of the words it holds, in the size of the first line */
@@ -98,7 +98,8 @@ i { visibility: hidden; white-space: pre; }
 /* a picture sits simply in the middle of the window, and the text lies on top of it.
    as in the old script.js: never higher than the window less 100px, so 50px stay free above and below */
 .pic { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1; }
-.pic img { max-width: min(640px, 100vw); max-height: min(640px, calc(100vh - 100px)); }
+/* a film (<video>, see DISH_PICS in build.py) is treated like a photo everywhere */
+.pic img, .pic video { max-width: min(640px, 100vw); max-height: min(640px, calc(100vh - 100px)); }
 
 /* a picture that is a link (the <3 pictures) can carry a few words at its inside bottom left:
    where the picture leads to. the words are part of the picture's link.
@@ -120,7 +121,7 @@ i { visibility: hidden; white-space: pre; }
   .over { position: absolute; z-index: 1; }
   /* never higher than 70% of the screen, so what follows is always in view.
      a picture that would be higher is made smaller as a whole and sits in the middle */
-  .pic img { width: auto; max-width: 100%; max-height: 70vh; max-height: 70svh; margin: 0 auto; }
+  .pic img, .pic video { width: auto; max-width: 100%; max-height: 70vh; max-height: 70svh; margin: 0 auto; }
   .pic:not(.mid) + br { display: none; }
   /* in a list the next item follows directly under the picture, with no empty line.
      when the open item is the last of its group, the empty line between the groups would follow the picture:
@@ -129,7 +130,7 @@ i { visibility: hidden; white-space: pre; }
   .pic:not(.mid) + br + br { display: none; }
   /* scroll.js brings the open picture into view. this keeps two lines free under it,
      so the next lines of the list show too */
-  .pic img { scroll-margin-bottom: calc(2 * var(--line)); }
+  .pic img, .pic video { scroll-margin-bottom: calc(2 * var(--line)); }
   /* a picture marked "mid" does not open inside a list. on a phone too it stays in the middle of the screen,
      behind the text, with four spaces free left and right. the list is not pushed down.
      the first page and the <3 pages use it */
