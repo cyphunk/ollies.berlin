@@ -40,7 +40,13 @@ pictures:      a real photo replaces a placeholder under the same file name
                a film is a small .mp4 without sound that plays again and again, with a
                .jpg of the same name as its still picture (veganes_cheesesteak_film).
                a .webp can be a row of stills (veganes_cheesesteak_stopmotion).
+               veganes_cheesesteak_mix is both: the label and the bun move, the layers are stills.
                the first page has two to choose from: innen.jpg and aussen.jpg (START_PICS).
+
+old copies:    a browser keeps style.css and the scripts for a while and may go on using an
+               old copy after a change. so build.py writes a short mark behind their address
+               in every page (style.css?v=67b022). the mark changes when the file changes.
+               a page that is open already still needs one reload to get the new page.
 
 the try-menu:  the lines at the bottom right ("menu", "menu case", "text", "size" and "image")
                are only for trying things out. all of it is in one file, site/try.js,

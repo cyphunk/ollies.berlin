@@ -6,6 +6,7 @@
 # The looks are in site/style.css. Only wir carries a few extra lines of style of its own.
 
 import re
+import hashlib
 import os
 from html import escape
 from urllib.parse import quote
@@ -66,7 +67,8 @@ DISH_PICS = {
     "rinderbacken": ["rinderbacken.jpg", "rinderbacken_2.jpg", "rinderbacken_3.jpg"],
     "backfisch": ["backfisch.jpg", "backfisch_2.jpg", "backfisch_3.jpg"],
     "veganes_cheesesteak": ["veganes_cheesesteak.jpg", "veganes_cheesesteak_2.jpg",
-                            "veganes_cheesesteak_film.mp4", "veganes_cheesesteak_stopmotion.webp"],
+                            "veganes_cheesesteak_film.mp4", "veganes_cheesesteak_stopmotion.webp",
+                            "veganes_cheesesteak_mix.mp4"],
 }
 # The one a visitor sees. A dish that is not listed here shows <name>.jpg.
 DISH_SHOWN = {
@@ -294,16 +296,24 @@ def choice(pics, shown, mid=False):
     return f'<div class="{cls}" data-pics="{" ".join(pics)}" data-phone="{phone}" data-shown="{n}"{hidden}>{img}</div>'
 
 
+def mark(file):
+    """A short mark made from what is in a file of the site, like "?v=3fa9c1". Every page writes it behind the
+    address of style.css and of the scripts. When one of these files changes, its mark changes, so a browser
+    fetches the new file and does not go on using the old copy it kept."""
+    with open(os.path.join(SITE, file), "rb") as f:
+        return "?v=" + hashlib.md5(f.read()).hexdigest()[:6]
+
+
 def page(path, face, open_word, body, about="", style=""):
     """face is the title in the browser tab. about is a short text for search engines (first page only).
     style is what only this page needs on top of style.css."""
     up = "../" * path.count("/")
     about = f'\n<meta name="description" content="{escape(about)}">' if about else ""
     # the one line that brings in the try-menu. without it the page is complete as it is
-    trying = f'\n<script src="{up}try.js"></script>' if TRY else ""
-    fetching = f'\n<script src="{up}prefetch.js"></script>\n' if PREFETCH else ""
+    trying = f'\n<script src="{up}try.js{mark("try.js")}"></script>' if TRY else ""
+    fetching = f'\n<script src="{up}prefetch.js{mark("prefetch.js")}"></script>\n' if PREFETCH else ""
     # a page with an open picture in its list also loads scroll.js, which brings that picture into view on a phone
-    scrolling = f'\n<script src="{up}scroll.js"></script>' if '<div class="pic">' in body or '<div class="pic" ' in body else ""
+    scrolling = f'\n<script src="{up}scroll.js{mark("scroll.js")}"></script>' if '<div class="pic">' in body or '<div class="pic" ' in body else ""
     classes = " ".join(c for c in [f"menu-{MENU_FONT}" if MENU_FONT else "", f"text-{TEXT_FONT}" if TEXT_FONT else "",
                                    f"case-{CASE}" if CASE else "", f"size-{SIZE}" if SIZE else "",
                                    f"wide-{WIDE_PHONE}" if WIDE_PHONE and WIDE_PHONE != SIZE else ""] if c)
@@ -317,7 +327,7 @@ def page(path, face, open_word, body, about="", style=""):
 <title>{escape(face, quote=False)}</title>{about}
 <link rel="icon" href="{up}favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="{up}icon.png">
-<link rel="stylesheet" href="{up}style.css">{own}{trying}
+<link rel="stylesheet" href="{up}style.css{mark("style.css")}">{own}{trying}
 </head>
 <body>
 
