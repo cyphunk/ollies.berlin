@@ -7,7 +7,22 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="stylesheet" href="../style.css?v=67b022">
-<script src="../try.js?v=ebd5dd"></script>
+<style>
+details { display: block; }
+summary { display: block; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary span { background: #fdfcfa; text-decoration: underline line-through; }
+details[open] summary span { text-decoration: underline; }
+/* an address like karte/#backfisch opens that dish and goes to its picture. this keeps the name in view above it */
+.pic { scroll-margin-top: calc(3 * var(--line)); }
+@media (max-width: 600px) {
+  /* the next dish follows directly under the picture. if the open dish is the last of its group,
+     the empty line between the groups is left out too */
+  details .pic { margin-bottom: 0; }
+  details[open] + br { display: none; }
+}
+</style>
+<script src="../try.js?v=aa5844"></script>
 </head>
 <body>
 
@@ -15,21 +30,48 @@
 
 <div class="row"><i>ollie's </i><div>
 <div class="sub">
-<a href="rinderbacken.html">rinderbacken</a><br>
-<a href="schweinenacken.html">schweinenacken</a><br>
-<a href="backfisch.html">backfisch</a><br>
-<a href="veganes_cheesesteak.html">veganes_cheesesteak</a><br>
+<details name="karte"><summary><span>rinderbacken</span></summary>
+<span class="note over"><span>Miso-Selleriepüree, Zwiebel-Bacon-Ragout, eingelegte Chili, Röstzwiebeln, Rucola</span></span>
+<div class="pic" id="rinderbacken"><img src="rinderbacken_2.jpg" alt="rinderbacken" loading="lazy"></div>
+</details>
+<details name="karte"><summary><span>schweinenacken</span></summary>
+<span class="note over"><span>Honig-Senf-Parmesan-Mayo, Kohlrabi-Coleslaw, Salsa Verde, hausgemachte Sriracha, geriebener Parmesan</span></span>
+<div class="pic" id="schweinenacken"><img src="schweinenacken.jpg" alt="schweinenacken" loading="lazy"></div>
+</details>
+<details name="karte"><summary><span>backfisch</span></summary>
+<span class="note over"><span>Sauce Tartare, eingelegte Chili, Kräutersalat, Pommes, geröstete Zwiebeln</span></span>
+<div class="pic" id="backfisch"><img src="backfisch_3.jpg" alt="backfisch" loading="lazy"></div>
+</details>
+<details name="karte"><summary><span>veganes_cheesesteak</span></summary>
+<span class="note over"><span>geröstete Cashew-Creme, Tofu, Rucola, Zwiebeln auf 3 Arten: karamellisiert, eingelegt und knusprig</span></span>
+<div class="pic" id="veganes_cheesesteak"><img src="veganes_cheesesteak_2.jpg" alt="veganes_cheesesteak" loading="lazy"></div>
+</details>
 <br>
-<a href="haehnchenkroketten.html">hähnchenkroketten</a><br>
-<a href="rosenkohl.html">rosenkohl</a><br>
-<a href="kartoffelgratin.html">kartoffelgratin</a><br>
-<a href="hausgemachte_pickles.html">hausgemachte_pickles</a><br>
+<details name="karte"><summary><span>hähnchenkroketten</span></summary>
+<span class="note over"><span>Sesam-Chili-Mayo, Limettenabrieb</span></span>
+<div class="pic" id="haehnchenkroketten"><img src="haehnchenkroketten.jpg" alt="hähnchenkroketten" loading="lazy"></div>
+</details>
+<details name="karte"><summary><span>rosenkohl</span></summary>
+<span class="note over"><span>Aioli mit frittierten Kapern, Zitronenspalte (vegan)</span></span>
+<div class="pic" id="rosenkohl"><img src="rosenkohl.jpg" alt="rosenkohl" loading="lazy"></div>
+</details>
+<details name="karte"><summary><span>kartoffelgratin</span></summary>
+<span class="note over"><span>Cacio-e-Pepe-Mayo, Parmesan, Zitronenabrieb (vegan möglich)</span></span>
+<div class="pic" id="kartoffelgratin"><img src="kartoffelgratin.jpg" alt="kartoffelgratin" loading="lazy"></div>
+</details>
+<details name="karte"><summary><span>hausgemachte_pickles</span></summary>
+<div class="pic" id="hausgemachte_pickles"><img src="hausgemachte_pickles.jpg" alt="hausgemachte_pickles" loading="lazy"></div>
+</details>
 <br>
-<a href="layali_beirut.html">layali_beirut</a>
+<details name="karte"><summary><span>layali_beirut</span></summary>
+<span class="note over"><span>Mastix-Grießpudding, Schlagsahne, Geraniensirup, Pistazien</span></span>
+<div class="pic" id="layali_beirut"><img src="layali_beirut.jpg" alt="layali_beirut" loading="lazy"></div>
+</details>
 </div>
 </div></div>
 
-<script src="../prefetch.js?v=20574d"></script>
+<script src="../scroll.js?v=7a2c19"></script>
+<script src="../prefetch.js?v=da4110"></script>
 
 </body>
 </html>

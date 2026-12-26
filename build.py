@@ -58,8 +58,9 @@ START_SHOWN = "innen.jpg"
 WIR_PICS = ["ollie_phone.png", "sofa.jpg"]
 WIR_SHOWN = "ollie_phone.png"
 
-# More pictures for a dish, to choose from in the try-menu (img1, img2, ...). The files are in site/karte.
-# A dish that is not listed here has only its own picture, <name>.jpg. No file is deleted when another one is shown.
+# The pictures that exist for a dish, in site/karte. This list is only a reminder of what is there, in case we
+# want to switch back: no page reads it, and no file is deleted when another one is shown.
+# A dish that is not listed here has only its own picture, <name>.jpg.
 # A film is written as "<file>.mp4". It plays without sound, again and again. "<file>.jpg" next to it is a still
 # picture: it shows until the film has arrived, and it stays if a phone does not start films by itself.
 # A ".webp" file can be a row of still pictures that follow each other (stop motion). It is used like a photo.
@@ -76,9 +77,14 @@ DISH_SHOWN = {
     "backfisch": "backfisch_3.jpg",
     "veganes_cheesesteak": "veganes_cheesesteak_2.jpg",
 }
+# Dishes whose picture is still the empty white square. In the karte the square shows, so we see what is missing.
+# The flat try-out page (karteflat.html) leaves it out.
+NO_PHOTO_YET = ["rosenkohl"]
 
-# file name, name in the list, description (may be empty), has a photo, face in the tab title
+# file name, name in the list, description (may be empty), has a photo, face
 # a line with an empty file name starts a new group. the word is not shown: there is just an empty line
+# the file name is also the dish's address inside the karte page: karte/#backfisch opens the backfisch
+# the face was the tab title while every dish had a page of its own. it is not shown now, only kept
 KARTE = [
     ("", "sandwiches", "", False, ""),
     ("rinderbacken", "rinderbacken",
@@ -209,6 +215,39 @@ WIR_STYLE = """
 }
 """
 
+# karte. all dishes are on this one page, as one list. a dish is a <details>: a tap on its name opens its
+# description and picture right under the name. the browser does that by itself, there is no script for it.
+# closed, a name is crossed out like the links of the other lists. open, it is plain.
+KARTE_STYLE = """
+details { display: block; }
+summary { display: block; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary span { background: #fdfcfa; text-decoration: underline line-through; }
+details[open] summary span { text-decoration: underline; }
+/* an address like karte/#backfisch opens that dish and goes to its picture. this keeps the name in view above it */
+.pic { scroll-margin-top: calc(3 * var(--line)); }
+@media (max-width: 600px) {
+  /* the next dish follows directly under the picture. if the open dish is the last of its group,
+     the empty line between the groups is left out too */
+  details .pic { margin-bottom: 0; }
+  details[open] + br { display: none; }
+}
+"""
+
+# karteflat.html, a try-out that no page links to: every dish with its picture, one under the other, nothing to tap.
+# on a computer too the pictures stand in the page under their dish (on the other pages a picture sits in the
+# middle of the window)
+FLAT_STYLE = """
+.dish { margin-bottom: var(--line); }
+.dish u { background: #fdfcfa; }
+.dish .pic { margin-bottom: 0; }
+.gap { height: var(--line); }
+@media (min-width: 601px) {
+  .pic { position: static; transform: none; z-index: auto; }
+  .over { position: absolute; z-index: 1; }
+}
+"""
+
 # ---------------------------------------------------------------- pages
 
 # word in the first line, folder it lives in
@@ -243,14 +282,13 @@ def gap(open_word):
     return "<i>" + escape(" ".join(left) + " ", quote=False) + "</i>"
 
 
-def small_list(items, open_item, note="", pic="", mid=False, more=""):
+def small_list(items, open_item, note="", pic="", mid=False):
     """The small list. Links are crossed out by the style. The open item is plain text, not a link.
     note is a line of text shown right under the open item.
     pic is the picture of the open item. It is written right after the open item and its note:
     on a computer the style lifts it into the middle of the window,
     on a phone it opens there, inside the list, right under the name, and the note lies on top of it.
-    mid: on a phone too the picture stays in the middle of the screen and the list is not pushed down.
-    more: the other pictures to choose from in the try-menu, written into the picture's <div> (see DISH_PICS)."""
+    mid: on a phone too the picture stays in the middle of the screen and the list is not pushed down."""
     lines = []
     for name, label, *_ in items:
         if not name:                      # a new group: an empty line, but not before the first one
@@ -263,7 +301,7 @@ def small_list(items, open_item, note="", pic="", mid=False, more=""):
                 line += f'<br>\n<span class="note{over}"><span>{escape(note, quote=False)}</span></span>'
             if pic:
                 cls = "pic mid" if mid else "pic"
-                line += f'\n<div class="{cls}"{more}>{pic}</div>'
+                line += f'\n<div class="{cls}">{pic}</div>'
             lines.append(line)
         else:
             lines.append(f'<a href="{name}.html">{escape(label)}</a>')
@@ -275,12 +313,78 @@ def under(open_word, inner):
     return f'<div class="row">{gap(open_word)}<div>\n{inner}\n</div></div>'
 
 
-def picture(file, alt=""):
-    """A photo, or a film (.mp4) that plays without sound, again and again. try.js writes the same lines."""
+def picture(file, alt="", lazy=False):
+    """A photo, or a film (.mp4) that plays without sound, again and again. try.js writes the same lines.
+    lazy: the browser fetches the photo only when it is about to be seen."""
     if file.endswith(".mp4"):
         return (f'<video src="{file}" poster="{file[:-4]}.jpg" autoplay muted loop playsinline'
                 f' aria-label="{alt}"></video>')
-    return f'<img src="{file}" alt="{alt}">'
+    return f'<img src="{file}" alt="{alt}"' + (' loading="lazy">' if lazy else '>')
+
+
+def fold_list(items):
+    """The karte: all dishes as one list on one page. Every dish is a <details>. A tap on its name opens its
+    description and its picture right under the name, a second tap closes it. All dishes carry name="karte",
+    so opening one closes the one that was open. The picture is only fetched when its dish is opened.
+    The picture's <div> carries the dish's file name as id, so the address karte/#backfisch opens the backfisch."""
+    lines = []
+    for name, label, text, photo, face in items:
+        if not name:                      # a new group: an empty line, but not before the first one
+            if lines:
+                lines.append("<br>")
+            continue
+        inner = ""
+        if text:
+            over = " over" if photo else ""                     # on a phone the description lies over the picture
+            inner += f'<span class="note{over}"><span>{escape(text, quote=False)}</span></span>\n'
+        if photo:
+            shown = DISH_SHOWN.get(name, name + ".jpg")
+            inner += f'<div class="pic" id="{name}">{picture(shown, escape(label), lazy=True)}</div>\n'
+        lines.append(f'<details name="karte"><summary><span>{escape(label)}</span></summary>\n{inner}</details>')
+    return '<div class="sub">\n' + "\n".join(lines) + "\n</div>"
+
+
+def flat_list(items, folder):
+    """The flat try-out: every dish with its description and picture, one under the other. folder is where
+    the pictures are, seen from the page."""
+    out, first = [], True
+    for name, label, text, photo, face in items:
+        if not name:                      # a new group: one more empty line
+            if out:
+                out.append('<div class="gap"></div>')
+            continue
+        photo = photo and name not in NO_PHOTO_YET
+        line = f'<div class="dish"><u>{escape(label)}</u><br>\n'
+        if text:
+            over = " over" if photo else ""
+            line += f'<span class="note{over}"><span>{escape(text, quote=False)}</span></span>\n'
+        if photo:
+            shown = DISH_SHOWN.get(name, name + ".jpg")
+            line += f'<div class="pic">{picture(folder + shown, escape(label), lazy=not first)}</div>'
+        out.append(line + "</div>")
+        first = False
+    return '<div class="sub">\n' + "\n".join(out) + "\n</div>"
+
+
+def forward(path, to, face, label):
+    """A page that only sends the visitor on to another address. Every dish had a page of its own once
+    (karte/backfisch.html). These addresses are kept this way, so an old link still arrives at the dish."""
+    html = f"""<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url={to}">
+<link rel="canonical" href="./">
+<title>{escape(face, quote=False)}</title>
+</head>
+<body>
+<a href="{to}">{escape(label)}</a>
+</body>
+</html>
+"""
+    with open(os.path.join(SITE, path), "w", encoding="utf-8") as f:
+        f.write(html)
+
 
 
 def choice(pics, shown, mid=False):
@@ -314,8 +418,8 @@ def page(path, face, open_word, body, about="", style=""):
     # the one line that brings in the try-menu. without it the page is complete as it is
     trying = f'\n<script src="{up}try.js{mark("try.js")}"></script>' if TRY else ""
     fetching = f'\n<script src="{up}prefetch.js{mark("prefetch.js")}"></script>\n' if PREFETCH else ""
-    # a page with an open picture in its list also loads scroll.js, which brings that picture into view on a phone
-    scrolling = f'\n<script src="{up}scroll.js{mark("scroll.js")}"></script>' if '<div class="pic">' in body or '<div class="pic" ' in body else ""
+    # the karte also loads scroll.js, which brings a dish into view when it opens low on the screen
+    scrolling = f'\n<script src="{up}scroll.js{mark("scroll.js")}"></script>' if "<details" in body else ""
     classes = " ".join(c for c in [f"menu-{MENU_FONT}" if MENU_FONT else "", f"text-{TEXT_FONT}" if TEXT_FONT else "",
                                    f"case-{CASE}" if CASE else "", f"size-{SIZE}" if SIZE else "",
                                    f"wide-{WIDE_PHONE}" if WIDE_PHONE and WIDE_PHONE != SIZE else ""] if c)
@@ -426,7 +530,6 @@ def write_prefetch():
     karte = []
     for name, label, text, photo, face in KARTE:
         if name:
-            karte.append(f"karte/{name}.html")
             if photo:      # the picture a visitor sees. of a film only its still picture: the film itself is big
                 shown = DISH_SHOWN.get(name, name + ".jpg")
                 karte.append("karte/" + (shown[:-4] + ".jpg" if shown.endswith(".mp4") else shown))
@@ -452,19 +555,14 @@ def build():
          about="Ollie's, Sandwiches in Prenzlauer Berg. Schönhauser Allee 56, 10437 Berlin. "
                "Dienstag bis Freitag 11 bis 17 Uhr, Samstag 11 bis 18 Uhr.")
 
-    # karte
-    page("karte/index.html", "(===)", "karte", under("karte", small_list(KARTE, None)))
+    # karte: one page with all dishes
+    page("karte/index.html", "(===)", "karte", under("karte", fold_list(KARTE)), style=KARTE_STYLE)
+    # the old address of every dish sends on to the dish in that page
     for name, label, text, photo, face in KARTE:
-        if not name:
-            continue
-        # the description and the picture go into the list, under the name
-        shown = DISH_SHOWN.get(name, name + ".jpg")
-        pic = picture(shown, escape(label)) if photo else ""
-        more = ""
-        if photo and name in DISH_PICS:        # other pictures of this dish, for the try-menu
-            pics = DISH_PICS[name]
-            more = f' data-pics="{" ".join(pics)}" data-shown="{pics.index(shown) + 1}" data-alt="{escape(label)}"'
-        page(f"karte/{name}.html", face, "karte", under("karte", small_list(KARTE, name, text, pic, more=more)))
+        if name:
+            forward(f"karte/{name}.html", f"./#{name}", face, label)
+    # the flat try-out. no page links to it: its address is karteflat.html
+    page("karteflat.html", "(===)", "karte", under("karte", flat_list(KARTE, "karte/")), style=FLAT_STYLE)
 
     # wir
     # the text drops down under its word, like a list. the picture sits in the middle, behind the text

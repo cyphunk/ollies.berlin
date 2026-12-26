@@ -7,14 +7,22 @@ look at it:    upload it, or start a small web server in the site folder:
 put it online: upload everything inside site/ to the web server.
 
 how it is      plain html, one file per page. the looks are in one file, site/style.css,
-written:       which every page loads. only wir has a few lines of style of its own,
-               in its head (WIR_STYLE in build.py).
+written:       which every page loads. a page that needs a few lines of style of its own
+               has them in its head (WIR_STYLE, KARTE_STYLE, START_STYLE in build.py).
                the layout needs no script: the style does what script.js did on the old
                fiamaraddi pages (small open word with its list under it, picture in the middle).
 style:         change site/style.css directly. build.py never touches it.
-scrolling:     on a phone the picture of a dish low in the list can start below the edge
-               of the screen. site/scroll.js (a few lines, loaded by the dish pages)
-               scrolls just far enough to show it. build.py never touches it.
+the karte:     all dishes are on one page, karte/, as one list. a tap on a dish opens its
+               description and picture right under its name, a second tap closes it, and
+               opening another dish closes the open one. the browser does this by itself
+               (every dish is a <details>), there is no script for it.
+               karte/#backfisch opens the backfisch. the old dish pages (karte/backfisch.html)
+               only send the visitor on to that address.
+               karteflat.html is a try-out that no page links to: every dish with its
+               picture, one under the other, nothing to tap.
+scrolling:     a dish low on the screen would open below the edge. site/scroll.js
+               (a few lines, loaded by the karte only) moves the page just far enough
+               to show it. build.py never touches it.
                on a phone every page also ends with three empty lines (in style.css),
                so the last link does not sit on the bottom edge.
 texts, menu,   are at the top of build.py. change them there, run "python3 build.py",
@@ -34,9 +42,9 @@ pictures:      a real photo replaces a placeholder under the same file name
                on a phone too they sit in the middle of the screen ("mid" in style.css).
                the wir picture comes under the text and starts 3 lines before it ends
                (the 3 is in WIR_STYLE too).
-               more than one picture for a dish: DISH_PICS in build.py lists the files
-               (in site/karte), DISH_SHOWN says which one a visitor sees. the others stay
-               in the folder and can be looked at with "image" in the try-menu.
+               more than one picture for a dish: DISH_SHOWN in build.py says which one
+               a visitor sees. the others stay in the folder (DISH_PICS lists them, as a
+               reminder). to switch, change the file name in DISH_SHOWN.
                a film is a small .mp4 without sound that plays again and again, with a
                .jpg of the same name as its still picture (veganes_cheesesteak_film).
                a .webp can be a row of stills (veganes_cheesesteak_stopmotion).
@@ -73,7 +81,7 @@ prefetch:      site/prefetch.js quietly fetches the other pages, so the next cli
                it waits 1.5 seconds after a page has loaded (WAIT in the file), and it works
                once per visit: the next page carries on where the last one stopped.
                a file the browser already has is not asked for again.
-               order: the pages of the top line, then every dish, then the <3 pages.
+               order: the pages of the top line, then the dish pictures, then the <3 pages.
                with "save data" on, a phone gets the pages only, not the photos.
                build.py writes this file, so it always matches the menu.
                it only helps if the web server lets browsers keep files for a while.

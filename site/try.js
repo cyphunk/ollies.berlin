@@ -8,8 +8,7 @@
 //   text:       mono, playfair, sans    the font of all other text. sans = the plain font the phone or
 //                                       computer already has (Roboto on Android, San Francisco on Apple)
 //   size:       +0, +2, +3, +4          all text as it is, or 2pt, 3pt or 4pt bigger
-//   image:      none, img1, img2 ...    a picture for the first page and for wir, and the other pictures
-//                                       of a dish that has more than one (DISH_PICS in build.py)
+//   image:      none, img1, img2        a picture for the first page and for wir
 //
 // What you pick is kept in the browser (localStorage), so it stays while you click from page to page.
 // Some browsers keep nothing between pages that are opened from a folder (not from a web server).
@@ -70,15 +69,16 @@
       if (/^(https?:|mailto:|tel:|#)/.test(href)) continue;
       a.setAttribute('href', href.replace(/#.*$/, '') + tail);
     }
-    try { history.replaceState(null, '', location.pathname + location.search + tail); } catch (e) {}
+    // an address that names a dish (karte/#backfisch) is left as it is: the browser opens that dish with it
+    var dish = location.hash && location.hash.indexOf('=') < 0;
+    if (!dish) try { history.replaceState(null, '', location.pathname + location.search + tail); } catch (e) {}
   }
 
   // only a real pick is kept, so a new normal setting in build.py shows up
   function choose(k, v) { pick[k] = v; set('ollies_pick_' + k, v); showLook(); picksIntoLinks(); }
 
   // ---------------------------------------------------------------- picture
-  // the first page and wir have a <div class="pic choice">, and a dish with more than one picture has a
-  // <div class="pic" data-pics="...">. '0' = none, '1' = img1, '2' = img2 ...
+  // the first page and wir have a <div class="pic choice" data-pics="...">. '0' = none, '1' = img1, '2' = img2 ...
 
   var box, pics = [], phonePics = [], picKey = 'ollies_pic_' + location.pathname, pic = '0';
 
@@ -99,11 +99,6 @@
     box.innerHTML = img;
     var film = box.querySelector('video');
     if (film) { film.muted = true; var p = film.play(); if (p && p['catch']) p['catch'](function () {}); }
-    // a dish page has scroll.js, which brings the picture into view on a phone. tell it about the new one
-    if (window.showPicture) {
-      window.picture = box.querySelector('img, video');
-      if (window.picture) window.picture.addEventListener(film ? 'loadeddata' : 'load', window.showPicture);
-    }
   }
 
   // ---------------------------------------------------------------- the menu

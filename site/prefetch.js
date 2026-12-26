@@ -16,23 +16,14 @@ var MENU = [
 ];
 
 var KARTE = [
-  "karte/rinderbacken.html",
   "karte/rinderbacken_2.jpg",
-  "karte/schweinenacken.html",
   "karte/schweinenacken.jpg",
-  "karte/backfisch.html",
   "karte/backfisch_3.jpg",
-  "karte/veganes_cheesesteak.html",
   "karte/veganes_cheesesteak_2.jpg",
-  "karte/haehnchenkroketten.html",
   "karte/haehnchenkroketten.jpg",
-  "karte/rosenkohl.html",
   "karte/rosenkohl.jpg",
-  "karte/kartoffelgratin.html",
   "karte/kartoffelgratin.jpg",
-  "karte/hausgemachte_pickles.html",
   "karte/hausgemachte_pickles.jpg",
-  "karte/layali_beirut.html",
   "karte/layali_beirut.jpg"
 ];
 
