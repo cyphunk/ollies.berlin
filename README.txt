@@ -15,12 +15,13 @@ style:         change site/style.css directly. build.py never touches it.
 the karte:     all dishes are on one page, karte/, as one list. a tap on a dish opens its
                description and picture right under its name, a second tap closes it, and
                opening another dish closes the open one. the browser does this by itself
-               (every dish is a <details>), there is no script for it.
+               (every dish is a <details>). only older browsers need help with closing
+               the other dish: a few lines in site/karte.js.
                karte/#backfisch opens the backfisch. the old dish pages (karte/backfisch.html)
                only send the visitor on to that address.
                karteflat.html is a try-out that no page links to: every dish with its
                picture, one under the other, nothing to tap.
-scrolling:     a dish low on the screen would open below the edge. site/scroll.js
+scrolling:     a dish low on the screen would open below the edge. site/karte.js
                (a few lines, loaded by the karte only) moves the page just far enough
                to show it. build.py never touches it.
                on a phone every page also ends with three empty lines (in style.css),

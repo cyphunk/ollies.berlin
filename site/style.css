@@ -128,9 +128,6 @@ i { visibility: hidden; white-space: pre; }
      it is left out as well. everywhere else the empty line between the groups stays */
   .sub .pic:not(:last-child) { margin-bottom: 0; }
   .pic:not(.mid) + br + br { display: none; }
-  /* scroll.js brings the open picture into view. this keeps two lines free under it,
-     so the next lines of the list show too */
-  .pic img, .pic video { scroll-margin-bottom: calc(2 * var(--line)); }
   /* a picture marked "mid" does not open inside a list. on a phone too it stays in the middle of the screen,
      behind the text, with four spaces free left and right. the list is not pushed down.
      the first page and the <3 pages use it */

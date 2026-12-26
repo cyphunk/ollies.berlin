@@ -2,7 +2,7 @@
 # Writes the plain HTML pages of the Ollie's site into ./site
 # Run:  python3 build.py
 # Change the menu, the names or the texts below, run it again, upload ./site.
-# It writes the .html files and prefetch.js. Pictures, fonts, style.css, scroll.js and try.js are left alone.
+# It writes the .html files and prefetch.js. Pictures, fonts, style.css, karte.js and try.js are left alone.
 # The looks are in site/style.css. Only wir carries a few extra lines of style of its own.
 
 import re
@@ -231,6 +231,9 @@ details[open] summary span { text-decoration: underline; }
      the empty line between the groups is left out too */
   details .pic { margin-bottom: 0; }
   details[open] + br { display: none; }
+  /* karte.js brings a dish into view when it opens low on the screen. this keeps two lines free under it,
+     so the next lines of the list show too */
+  details { scroll-margin-bottom: calc(2 * var(--line)); }
 }
 """
 
@@ -325,7 +328,8 @@ def picture(file, alt="", lazy=False):
 def fold_list(items):
     """The karte: all dishes as one list on one page. Every dish is a <details>. A tap on its name opens its
     description and its picture right under the name, a second tap closes it. All dishes carry name="karte",
-    so opening one closes the one that was open. The picture is only fetched when its dish is opened.
+    so opening one closes the one that was open (older browsers do not know this: site/karte.js does it there).
+    The picture is only fetched when its dish is opened.
     The picture's <div> carries the dish's file name as id, so the address karte/#backfisch opens the backfisch."""
     lines = []
     for name, label, text, photo, face in items:
@@ -418,8 +422,9 @@ def page(path, face, open_word, body, about="", style=""):
     # the one line that brings in the try-menu. without it the page is complete as it is
     trying = f'\n<script src="{up}try.js{mark("try.js")}"></script>' if TRY else ""
     fetching = f'\n<script src="{up}prefetch.js{mark("prefetch.js")}"></script>\n' if PREFETCH else ""
-    # the karte also loads scroll.js, which brings a dish into view when it opens low on the screen
-    scrolling = f'\n<script src="{up}scroll.js{mark("scroll.js")}"></script>' if "<details" in body else ""
+    # the karte also loads karte.js: it closes the other dishes in older browsers, and brings a dish into view
+    # when it opens low on the screen
+    scrolling = f'\n<script src="{up}karte.js{mark("karte.js")}"></script>' if "<details" in body else ""
     classes = " ".join(c for c in [f"menu-{MENU_FONT}" if MENU_FONT else "", f"text-{TEXT_FONT}" if TEXT_FONT else "",
                                    f"case-{CASE}" if CASE else "", f"size-{SIZE}" if SIZE else "",
                                    f"wide-{WIDE_PHONE}" if WIDE_PHONE and WIDE_PHONE != SIZE else ""] if c)

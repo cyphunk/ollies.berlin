@@ -6,7 +6,7 @@
 <title>(===)</title>
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../icon.png">
-<link rel="stylesheet" href="../style.css?v=67b022">
+<link rel="stylesheet" href="../style.css?v=6ffbc8">
 <style>
 details { display: block; }
 summary { display: block; list-style: none; cursor: pointer; }
@@ -20,6 +20,9 @@ details[open] summary span { text-decoration: underline; }
      the empty line between the groups is left out too */
   details .pic { margin-bottom: 0; }
   details[open] + br { display: none; }
+  /* karte.js brings a dish into view when it opens low on the screen. this keeps two lines free under it,
+     so the next lines of the list show too */
+  details { scroll-margin-bottom: calc(2 * var(--line)); }
 }
 </style>
 <script src="../try.js?v=aa5844"></script>
@@ -70,7 +73,7 @@ details[open] summary span { text-decoration: underline; }
 </div>
 </div></div>
 
-<script src="../scroll.js?v=7a2c19"></script>
+<script src="../karte.js?v=f10c53"></script>
 <script src="../prefetch.js?v=da4110"></script>
 
 </body>
