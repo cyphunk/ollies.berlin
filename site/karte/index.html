@@ -6,26 +6,21 @@
 <title>(===)</title>
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../icon.png">
-<link rel="stylesheet" href="../style.css?v=6ffbc8">
+<link rel="stylesheet" href="../style.css?v=05d7a5">
 <style>
 details { display: block; }
 summary { display: block; list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
 summary span { background: #fdfcfa; text-decoration: underline line-through; }
 details[open] summary span { text-decoration: underline; }
-/* an address like karte/#backfisch opens that dish and goes to its picture. this keeps the name in view above it */
 .pic { scroll-margin-top: calc(3 * var(--line)); }
 @media (max-width: 600px) {
-  /* the next dish follows directly under the picture. if the open dish is the last of its group,
-     the empty line between the groups is left out too */
   details .pic { margin-bottom: 0; }
   details[open] + br { display: none; }
-  /* karte.js brings a dish into view when it opens low on the screen. this keeps two lines free under it,
-     so the next lines of the list show too */
   details { scroll-margin-bottom: calc(2 * var(--line)); }
 }
 </style>
-<script src="../try.js?v=aa5844"></script>
+<script src="../try.js?v=4edb4c"></script>
 </head>
 <body>
 
@@ -73,8 +68,8 @@ details[open] summary span { text-decoration: underline; }
 </div>
 </div></div>
 
-<script src="../karte.js?v=f10c53"></script>
-<script src="../prefetch.js?v=da4110"></script>
+<script src="../karte.js?v=6d7fa8"></script>
+<script src="../prefetch.js?v=e06126"></script>
 
 </body>
 </html>

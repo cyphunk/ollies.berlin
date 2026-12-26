@@ -6,19 +6,15 @@
 <title>u_u</title>
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../icon.png">
-<link rel="stylesheet" href="../style.css?v=6ffbc8">
+<link rel="stylesheet" href="../style.css?v=05d7a5">
 <style>
 .pic { top: auto; bottom: max(50px, calc(50% - 320px)); transform: translateX(-50%); }
 .pic img { max-height: min(640px, 60vh); }
-/* the dog drawing is kept small: as big as the dog was while its file still had empty space around it */
 .pic img[src*="ollie"] { max-height: min(273px, 26vh); }
-/* a low window on a computer: the text fills the window, so a picture in the middle would be hidden behind it.
-   there the picture stands at the right end of the text and overlaps the ends of the lines by three letters.
-   --textright is where the text ends: the page's left edge, the words before "wir" in the first line, and the text */
 @media (min-width: 1000px) and (max-height: 879px) {
   .pic { --textright: calc(4 * var(--space) + 14 * 0.6 * var(--big) + 42 * var(--small));
          left: calc(var(--textright) - 3 * var(--space)); transform: none; }
-  .pic img { max-width: calc(100vw - var(--textright)); max-height: 45vh; }       /* a photo is a bit smaller here */
+  .pic img { max-width: calc(100vw - var(--textright)); max-height: 45vh; }
 }
 @media (max-width: 600px) {
   .row > i { display: none; }
@@ -26,7 +22,7 @@
   .pic img, .pic img[src*="ollie"] { max-height: 70vh; max-height: 70svh; }
 }
 </style>
-<script src="../try.js?v=aa5844"></script>
+<script src="../try.js?v=4edb4c"></script>
 </head>
 <body>
 
@@ -45,7 +41,7 @@ Wir freuen uns immer, von unseren Gästen und aus der Nachbarschaft zu hören. S
 <div class="pic choice" data-pics="ollie_phone.png sofa.jpg" data-phone="- -" data-shown="1"><img src="ollie_phone.png" alt=""></div>
 </div></div>
 
-<script src="../prefetch.js?v=da4110"></script>
+<script src="../prefetch.js?v=e06126"></script>
 
 </body>
 </html>
