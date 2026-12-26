@@ -159,7 +159,7 @@ summary span { background: #fdfcfa; text-decoration: underline line-through; }
 details[open] summary span { text-decoration: underline; }
 .pic { scroll-margin-top: calc(3 * var(--line)); }
 @media (max-width: 600px) {
-  details .pic { margin-bottom: 0; }
+  details .pic { margin-bottom: 0; aspect-ratio: 1 / 1; max-height: 70vh; max-height: 70svh; }
   details[open] + br { display: none; }
   details { scroll-margin-bottom: calc(2 * var(--line)); }
 }

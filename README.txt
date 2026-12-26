@@ -22,8 +22,11 @@ the karte:     all dishes are on one page, karte/, as one list. a tap on a dish 
                karteflat.html is a try-out that no page links to: every dish with its
                picture, one under the other, nothing to tap.
 scrolling:     a dish low on the screen would open below the edge. site/karte.js
-               (a few lines, loaded by the karte only) moves the page just far enough
-               to show it. build.py never touches it.
+               (a few lines, loaded by the karte only) lets the page glide just far enough
+               to show it. this is the only movement on the site. a phone that is set to
+               "reduce motion" jumps there instead. the room for the square picture is kept
+               free before the picture has arrived (aspect-ratio in KARTE_STYLE), so the
+               page knows at once how far to go. build.py never touches karte.js.
                on a phone every page also ends with three empty lines (in style.css),
                so the last link does not sit on the bottom edge.
 texts, menu,   are at the top of build.py. change them there, run "python3 build.py",
