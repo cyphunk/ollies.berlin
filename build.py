@@ -45,25 +45,25 @@ NO_PHOTO_YET = ["rosenkohl"]
 
 KARTE = [
     ("", "sandwiches", "", False, ""),
-    ("rinderbacken", "rinderbacken",
+    ("rinderbacken", "Rinderbacken",
      "Miso-Selleriepüree, Zwiebel-Bacon-Ragout, eingelegte Chili, Röstzwiebeln, Rucola", True, "^__^"),
-    ("schweinenacken", "schweinenacken",
+    ("schweinenacken", "Schweinenacken",
      "Honig-Senf-Parmesan-Mayo, Kohlrabi-Coleslaw, Salsa Verde, hausgemachte Sriracha, geriebener Parmesan", True, "^(oo)^"),
-    ("backfisch", "backfisch",
+    ("backfisch", "Backfisch",
      "Sauce Tartare, eingelegte Chili, Kräutersalat, Pommes, geröstete Zwiebeln", True, "><(°>"),
-    ("veganes_cheesesteak", "veganes_cheesesteak",
+    ("veganes_cheesesteak", "Veganes Cheesesteak",
      "geröstete Cashew-Creme, Tofu, Rucola, Zwiebeln auf 3 Arten: karamellisiert, eingelegt und knusprig", True, "^o^"),
     ("", "vorspeisen", "", False, ""),
-    ("haehnchenkroketten", "hähnchenkroketten",
+    ("haehnchenkroketten", "Hähnchenkroketten",
      "Sesam-Chili-Mayo, Limettenabrieb", True, "(°>"),
-    ("rosenkohl", "rosenkohl",
+    ("rosenkohl", "Rosenkohl",
      "Aioli mit frittierten Kapern, Zitronenspalte (vegan)", True, "(@)"),
-    ("kartoffelgratin", "kartoffelgratin",
+    ("kartoffelgratin", "Kartoffelgratin",
      "Cacio-e-Pepe-Mayo, Parmesan, Zitronenabrieb (vegan möglich)", True, "^.^"),
-    ("hausgemachte_pickles", "hausgemachte_pickles",
+    ("hausgemachte_pickles", "Hausgemachte Pickles",
      "", True, ">_<"),
     ("", "nachspeise", "", False, ""),
-    ("layali_beirut", "layali_beirut",
+    ("layali_beirut", "Layali Beirut",
      "Mastix-Grießpudding, Schlagsahne, Geraniensirup, Pistazien", True, "@}->--"),
 ]
 
@@ -105,7 +105,7 @@ Samstag, 11 bis 18 Uhr<br>
 <br>
 ig: <a href="{INSTAGRAM}">@olliesberlin</a>"""
 
-START_FOOT = '<div class="foot"><a href="impressum/">impressum</a></div>'
+START_FOOT = '<div class="foot"><a href="impressum/">Impressum</a></div>'
 
 START_STYLE = """
 body { min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; padding-bottom: 0; }
