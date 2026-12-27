@@ -45,7 +45,7 @@ NO_PHOTO_YET = ["rosenkohl"]
 
 KARTE = [
     ("", "sandwiches", "", False, ""),
-    ("rinderbacken", "Rinderbacken",
+    ("rinderbacken", "Rinderbäckchen",
      "Miso-Selleriepüree, Zwiebel-Bacon-Ragout, eingelegte Chili, Röstzwiebeln, Rucola", True, "^__^"),
     ("schweinenacken", "Schweinenacken",
      "Honig-Senf-Parmesan-Mayo, Kohlrabi-Coleslaw, Salsa Verde, hausgemachte Sriracha, geriebener Parmesan", True, "^(oo)^"),
@@ -57,9 +57,9 @@ KARTE = [
     ("haehnchenkroketten", "Hähnchenkroketten",
      "Sesam-Chili-Mayo, Limettenabrieb", True, "(°>"),
     ("rosenkohl", "Rosenkohl",
-     "Aioli mit frittierten Kapern, Zitronenspalte (vegan)", True, "(@)"),
+     "frittiert, Aioli mit frittierten Kapern, Zitronenspalte (vegan)", True, "(@)"),
     ("kartoffelgratin", "Kartoffelgratin",
-     "Cacio-e-Pepe-Mayo, Parmesan, Zitronenabrieb (vegan möglich)", True, "^.^"),
+     "gewürfelt, Cacio-e-Pepe-Mayo, Parmesan, Zitronenabrieb (vegan möglich)", True, "^.^"),
     ("hausgemachte_pickles", "Hausgemachte Pickles",
      "", True, ">_<"),
     ("", "nachspeise", "", False, ""),
@@ -72,9 +72,9 @@ HERZ = [
      "Holzschnitt auf Leinwand, eigens für Raum gemacht.", "rabiasalfiti.com"),
     ("dahlia_barakat", "dahlia barakat", "https://instagram.com/dahlias.cloud",
      "Druck auf Hanf aus einem Projekt, das die Arbeit und den Kampf von Bäuerinnen und Bauern im Südlibanon archiviert.", "@dahlias.cloud"),
-    ("daniella_rosenblatt", "daniella rosenblatt", "https://www.instagram.com/__maadani__/",
+    ("daniella_rosenblat", "daniella rosenblat", "https://www.instagram.com/__maadani__/",
      "Fotografie.", "@__maadani__"),
-    ("tabea", "tabea", "https://www.instagram.com/tabeardesign",
+    ("tabea_bruns", "tabea bruns", "https://www.instagram.com/tabeardesign",
      "Fotografie.", "@tabeardesign"),
 ]
 
@@ -186,7 +186,7 @@ HERZ_STYLE = """
 """
 
 
-WORDS = [("ollie's", ""), ("karte", "karte"), ("wir", "wir"), ("<3", "<3")]
+WORDS = [("ollie's", ""), ("menu", "karte"), ("wir", "wir"), ("<3", "<3")]
 
 
 def first_line(open_word, up, home=False):
@@ -422,11 +422,11 @@ def build():
          about="Ollie's, Sandwiches in Prenzlauer Berg. Schönhauser Allee 56, 10437 Berlin. "
                "Dienstag bis Freitag 11 bis 17 Uhr, Samstag 11 bis 18 Uhr.")
 
-    page("karte/index.html", "(===)", "karte", under("karte", dish_list(KARTE)), style=KARTE_STYLE)
+    page("karte/index.html", "(===)", "menu", under("menu", dish_list(KARTE)), style=KARTE_STYLE)
     for name, label, text, photo, face in KARTE:
         if name:
             forward(f"karte/{name}.html", f"./#{name}", face, label)
-    forward("karteflat.html", "karte/", "(===)", "Karte")
+    forward("karteflat.html", "karte/", "(===)", "Menu")
 
     empty_line = "<br>\n<br>\n"
     story = empty_line.join(escape(paragraph, quote=False) for paragraph in WIR)

@@ -13,6 +13,8 @@ written:       which every page loads. a page that needs a few lines of style of
                fiamaraddi pages (small open word with its list under it, picture in the middle).
 style:         change site/style.css directly. build.py never touches it.
 the karte:     all dishes are on one page, karte/, written once for phone and computer.
+               its word in the top line is "menu" (WORDS at the top of build.py: the word,
+               then the folder). the folder and the address are still karte/.
                on a phone (screen up to 600px wide) it is a plain list to scroll: every dish
                with its description on top of its picture, one under the other, nothing to tap.
                on a computer (wider than 600px) it folds: a click on a dish opens its

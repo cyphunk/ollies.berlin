@@ -24,8 +24,8 @@ var HERZ = [
   "%3C3/rabia_salfiti.jpg",
   "%3C3/dahlia_barakat.html",
   "%3C3/dahlia_barakat.jpg",
-  "%3C3/daniella_rosenblatt.html",
-  "%3C3/tabea.html"
+  "%3C3/daniella_rosenblat.html",
+  "%3C3/tabea_bruns.html"
 ];
 
 var ROOT = document.currentScript.src.replace(/prefetch\.js.*$/, '');
