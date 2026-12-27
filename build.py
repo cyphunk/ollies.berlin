@@ -73,7 +73,7 @@ HERZ = [
     ("dahlia_barakat", "Dahlia Barakat", "https://instagram.com/dahlias.cloud",
      "Druck auf Hanf aus einem Projekt, das die Arbeit und den Kampf von Bäuerinnen und Bauern im Südlibanon archiviert.", "@dahlias.cloud"),
     ("daniella_rosenblat", "Daniella Rosenblat", "https://www.instagram.com/__maadani__/",
-     "Fotografie.", "@__maadani__"),
+     "Fotografie und Regie.", "@__maadani__"),
     ("tabea_bruns", "Tabea Bruns", "https://www.instagram.com/tabeardesign",
      "Ein Foto.", "@tabeardesign"),
 ]
