@@ -68,13 +68,13 @@ KARTE = [
 ]
 
 HERZ = [
-    ("rabia_salfiti", "rabia salfiti", "https://rabiasalfiti.com/",
+    ("rabia_salfiti", "Rabia Salfiti", "https://rabiasalfiti.com/",
      "Holzschnitt auf Leinwand, eigens für Raum gemacht.", "rabiasalfiti.com"),
-    ("dahlia_barakat", "dahlia barakat", "https://instagram.com/dahlias.cloud",
+    ("dahlia_barakat", "Dahlia Barakat", "https://instagram.com/dahlias.cloud",
      "Druck auf Hanf aus einem Projekt, das die Arbeit und den Kampf von Bäuerinnen und Bauern im Südlibanon archiviert.", "@dahlias.cloud"),
-    ("daniella_rosenblat", "daniella rosenblat", "https://www.instagram.com/__maadani__/",
+    ("daniella_rosenblat", "Daniella Rosenblat", "https://www.instagram.com/__maadani__/",
      "Fotografie.", "@__maadani__"),
-    ("tabea_bruns", "tabea bruns", "https://www.instagram.com/tabeardesign",
+    ("tabea_bruns", "Tabea Bruns", "https://www.instagram.com/tabeardesign",
      "Fotografie.", "@tabeardesign"),
 ]
 
