@@ -14,7 +14,7 @@ CASE = "upper"
 
 SIZE = 2
 
-WIDE_PHONE = 3
+WIDE_PHONE = 0
 
 PREFETCH = True
 
@@ -72,6 +72,10 @@ HERZ = [
      "Holzschnitt auf Leinwand, eigens für Raum gemacht.", "rabiasalfiti.com"),
     ("dahlia_barakat", "dahlia barakat", "https://instagram.com/dahlias.cloud",
      "Druck auf Hanf aus einem Projekt, das die Arbeit und den Kampf von Bäuerinnen und Bauern im Südlibanon archiviert.", "@dahlias.cloud"),
+    ("daniella_rosenblatt", "daniella rosenblatt", "https://www.instagram.com/__maadani__/",
+     "Fotografie.", "@__maadani__"),
+    ("tabea", "tabea", "https://www.instagram.com/tabeardesign",
+     "Fotografie.", "@tabeardesign"),
 ]
 
 WIR = [
@@ -157,22 +161,27 @@ summary { display: block; list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
 summary span { background: #fdfcfa; text-decoration: underline line-through; }
 details[open] summary span { text-decoration: underline; }
-.pic { scroll-margin-top: calc(3 * var(--line)); }
+.gap { height: var(--line); }
+.dish { scroll-margin-top: calc(3 * var(--line)); }
+@media (min-width: 601px) {
+  .dish .note, .dish .pic { display: none; }
+  details[open] ~ .note { display: inline-block; }
+  details[open] ~ .pic { display: block; }
+}
 @media (max-width: 600px) {
-  details .pic { margin-bottom: 0; aspect-ratio: 1 / 1; max-height: 70vh; max-height: 70svh; }
-  details[open] + br { display: none; }
-  details { scroll-margin-bottom: calc(2 * var(--line)); }
+  .dish { margin-bottom: var(--line); scroll-margin-top: var(--line); }
+  summary { pointer-events: none; cursor: auto; }
+  summary span { text-decoration: underline; }
+  .dish .pic { margin-bottom: 0; aspect-ratio: 1 / 1; max-height: 70vh; max-height: 70svh; }
+  .dish .empty { display: none; }
 }
 """
 
-FLAT_STYLE = """
-.dish { margin-bottom: var(--line); }
-.dish u { background: #fdfcfa; }
-.dish .pic { margin-bottom: 0; }
-.gap { height: var(--line); }
-@media (min-width: 601px) {
-  .pic { position: static; transform: none; z-index: auto; }
-  .over { position: absolute; z-index: 1; }
+HERZ_STYLE = """
+@media (max-width: 600px) {
+  .row > i { min-width: 0; overflow: hidden; }
+  .row > div { min-width: min-content; }
+  .sub > a, .sub > u { white-space: nowrap; margin-right: var(--space); }
 }
 """
 
@@ -203,7 +212,7 @@ def gap(open_word):
     return "<i>" + escape(" ".join(left) + " ", quote=False) + "</i>"
 
 
-def small_list(items, open_item, note="", pic="", mid=False):
+def small_list(items, open_item, note="", pic="", mid=False, link=""):
     lines = []
     for name, label, *_ in items:
         if not name:
@@ -211,9 +220,10 @@ def small_list(items, open_item, note="", pic="", mid=False):
                 lines.append("")
         elif name == open_item:
             line = f"<u>{escape(label)}</u>"
-            if note:
+            if note or link:
                 over = " over" if pic and not mid else ""
-                line += f'<br>\n<span class="note{over}"><span>{escape(note, quote=False)}</span></span>'
+                words = escape(note, quote=False) + ("<br>\n" if note and link else "") + link
+                line += f'<br>\n<span class="note{over}"><span>{words}</span></span>'
             if pic:
                 cls = "pic mid" if mid else "pic"
                 line += f'\n<div class="{cls}">{pic}</div>'
@@ -234,40 +244,23 @@ def picture(file, alt="", lazy=False):
     return f'<img src="{file}" alt="{alt}"' + (' loading="lazy">' if lazy else '>')
 
 
-def fold_list(items):
-    lines = []
-    for name, label, text, photo, face in items:
-        if not name:
-            if lines:
-                lines.append("<br>")
-            continue
-        inner = ""
-        if text:
-            over = " over" if photo else ""
-            inner += f'<span class="note{over}"><span>{escape(text, quote=False)}</span></span>\n'
-        if photo:
-            shown = DISH_SHOWN.get(name, name + ".jpg")
-            inner += f'<div class="pic" id="{name}">{picture(shown, escape(label), lazy=True)}</div>\n'
-        lines.append(f'<details name="karte"><summary><span>{escape(label)}</span></summary>\n{inner}</details>')
-    return '<div class="sub">\n' + "\n".join(lines) + "\n</div>"
-
-
-def flat_list(items, folder):
+def dish_list(items):
     out, first = [], True
     for name, label, text, photo, face in items:
         if not name:
             if out:
                 out.append('<div class="gap"></div>')
             continue
-        photo = photo and name not in NO_PHOTO_YET
-        line = f'<div class="dish"><u>{escape(label)}</u><br>\n'
+        real = photo and name not in NO_PHOTO_YET
+        inner = f'<details name="karte"><summary><span>{escape(label)}</span></summary></details>\n'
         if text:
-            over = " over" if photo else ""
-            line += f'<span class="note{over}"><span>{escape(text, quote=False)}</span></span>\n'
+            over = " over" if real else ""
+            inner += f'<span class="note{over}"><span>{escape(text, quote=False)}</span></span>\n'
         if photo:
             shown = DISH_SHOWN.get(name, name + ".jpg")
-            line += f'<div class="pic">{picture(folder + shown, escape(label), lazy=not first)}</div>'
-        out.append(line + "</div>")
+            cls = "pic" if real else "pic empty"
+            inner += f'<div class="{cls}">{picture(shown, escape(label), lazy=not first)}</div>\n'
+        out.append(f'<div class="dish" id="{name}">\n{inner}</div>')
         first = False
     return '<div class="sub">\n' + "\n".join(out) + "\n</div>"
 
@@ -278,7 +271,7 @@ def forward(path, to, face, label):
 <head>
 <meta charset="utf-8">
 <meta http-equiv="refresh" content="0; url={to}">
-<link rel="canonical" href="./">
+<link rel="canonical" href="{to.split("#")[0]}">
 <title>{escape(face, quote=False)}</title>
 </head>
 <body>
@@ -411,7 +404,9 @@ def write_prefetch():
 
     herz = []
     for name, *_ in HERZ:
-        herz += [f"<3/{name}.html", f"<3/{name}.jpg"]
+        herz.append(f"<3/{name}.html")
+        if os.path.exists(os.path.join(SITE, "<3", name + ".jpg")):
+            herz.append(f"<3/{name}.jpg")
 
     with open(os.path.join(SITE, "prefetch.js"), "w", encoding="utf-8") as f:
         f.write(PREFETCH_JS % (js(menu), js(karte), js(herz)))
@@ -427,11 +422,11 @@ def build():
          about="Ollie's, Sandwiches in Prenzlauer Berg. Schönhauser Allee 56, 10437 Berlin. "
                "Dienstag bis Freitag 11 bis 17 Uhr, Samstag 11 bis 18 Uhr.")
 
-    page("karte/index.html", "(===)", "karte", under("karte", fold_list(KARTE)), style=KARTE_STYLE)
+    page("karte/index.html", "(===)", "karte", under("karte", dish_list(KARTE)), style=KARTE_STYLE)
     for name, label, text, photo, face in KARTE:
         if name:
             forward(f"karte/{name}.html", f"./#{name}", face, label)
-    page("karteflat.html", "(===)", "karte", under("karte", flat_list(KARTE, "karte/")), style=FLAT_STYLE)
+    forward("karteflat.html", "karte/", "(===)", "Karte")
 
     empty_line = "<br>\n<br>\n"
     story = empty_line.join(escape(paragraph, quote=False) for paragraph in WIR)
@@ -443,13 +438,17 @@ def build():
     page("wir/index.html", "u_u", "wir", under("wir", text + "\n" + choice(WIR_PICS, WIR_SHOWN)),
          style=WIR_STYLE.replace("BEFORE", str(before)))
 
-    page("<3/index.html", "<3", "<3", under("<3", small_list(HERZ, None)))
+    page("<3/index.html", "<3", "<3", under("<3", small_list(HERZ, None)), style=HERZ_STYLE)
     for name, label, link, note, link_words in HERZ:
-        img = f'<img src="{name}.jpg" alt="{escape(label)}">'
-        if link:
-            words = f'<span class="cap">{escape(link_words)}</span>' if link_words else ""
-            img = f'<a href="{escape(link)}">{img}{words}</a>'
-        page(f"<3/{name}.html", "<3", "<3", under("<3", small_list(HERZ, name, note, img, mid=True)))
+        if os.path.exists(os.path.join(SITE, "<3", name + ".jpg")):
+            img = f'<img src="{name}.jpg" alt="{escape(label)}">'
+            if link:
+                words = f'<span class="cap">{escape(link_words)}</span>' if link_words else ""
+                img = f'<a href="{escape(link)}">{img}{words}</a>'
+            page(f"<3/{name}.html", "<3", "<3", under("<3", small_list(HERZ, name, note, img, mid=True)), style=HERZ_STYLE)
+        else:
+            out = f'<a href="{escape(link)}">{escape(link_words)}</a>' if link else ""
+            page(f"<3/{name}.html", "<3", "<3", under("<3", small_list(HERZ, name, note, link=out)), style=HERZ_STYLE)
 
     page("impressum/index.html", "[§]", None, f'<div class="row">{IMPRESSUM}</div>')
 

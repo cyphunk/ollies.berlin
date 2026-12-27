@@ -1,13 +1,14 @@
 document.addEventListener('toggle', function (event) {
-  var dish = event.target;
-  if (!dish.open) return;
+  var name = event.target, dish = name.parentNode;
+  if (!name.open) return;
 
-  var all = dish.parentNode.querySelectorAll('details');
-  for (var n = 0; n < all.length; n++) if (all[n] != dish) all[n].open = false;
+  var all = document.querySelectorAll('details');
+  for (var n = 0; n < all.length; n++) if (all[n] != name) all[n].open = false;
 
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show() { dish.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }
-  show();
-  var picture = dish.querySelector('img, video');
-  if (picture && !picture.complete) picture.addEventListener('load', show);
+  dish.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
 }, true);
+
+var named = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+var computer = window.matchMedia && matchMedia('(min-width: 601px)').matches;
+if (named && computer && named.querySelector('details')) named.querySelector('details').open = true;

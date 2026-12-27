@@ -8,25 +8,31 @@ put it online: upload everything inside site/ to the web server.
 
 how it is      plain html, one file per page. the looks are in one file, site/style.css,
 written:       which every page loads. a page that needs a few lines of style of its own
-               has them in its head (WIR_STYLE, KARTE_STYLE, START_STYLE in build.py).
+               has them in its head (WIR_STYLE, KARTE_STYLE, HERZ_STYLE, START_STYLE in build.py).
                the layout needs no script: the style does what script.js did on the old
                fiamaraddi pages (small open word with its list under it, picture in the middle).
 style:         change site/style.css directly. build.py never touches it.
-the karte:     all dishes are on one page, karte/, as one list. a tap on a dish opens its
-               description and picture right under its name, a second tap closes it, and
-               opening another dish closes the open one. the browser does this by itself
-               (every dish is a <details>). only older browsers need help with closing
-               the other dish: a few lines in site/karte.js.
-               karte/#backfisch opens the backfisch. the old dish pages (karte/backfisch.html)
-               only send the visitor on to that address.
-               karteflat.html is a try-out that no page links to: every dish with its
-               picture, one under the other, nothing to tap.
-scrolling:     a dish low on the screen would open below the edge. site/karte.js
-               (a few lines, loaded by the karte only) lets the page glide just far enough
-               to show it. this is the only movement on the site. a phone that is set to
-               "reduce motion" jumps there instead. the room for the square picture is kept
-               free before the picture has arrived (aspect-ratio in KARTE_STYLE), so the
-               page knows at once how far to go. build.py never touches karte.js.
+the karte:     all dishes are on one page, karte/, written once for phone and computer.
+               on a phone (screen up to 600px wide) it is a plain list to scroll: every dish
+               with its description on top of its picture, one under the other, nothing to tap.
+               on a computer (wider than 600px) it folds: a click on a dish opens its
+               description and picture, a second click closes it, and opening another dish
+               closes the open one.
+               which of the two a visitor gets is decided by the style alone (KARTE_STYLE in
+               build.py), not by a script.
+               the folding is the browser's own (every dish name is a <details>). site/karte.js,
+               a few lines, only helps on a computer: older browsers also close the other
+               dish, karte/#backfisch opens the backfisch, and a dish that opens below the
+               edge of a low window glides into view (a browser set to "reduce motion" jumps
+               there instead). this is the only movement on the site. on a phone the file is
+               loaded too but has nothing to do. build.py never touches karte.js.
+               on a phone karte/#backfisch jumps to the backfisch. the old dish pages
+               (karte/backfisch.html) and karteflat.html only send the visitor on to the karte.
+               a dish in NO_PHOTO_YET has no picture on a phone and the empty placeholder
+               on a computer.
+scrolling:     on a phone the room for each square dish picture is kept free before the
+               picture has arrived (aspect-ratio in KARTE_STYLE), so the list does not jump
+               while the photos come in. this needs square dish photos.
                on a phone every page also ends with three empty lines (in style.css),
                so the last link does not sit on the bottom edge.
 texts, menu,   are at the top of build.py. change them there, run "python3 build.py",
@@ -40,7 +46,7 @@ pictures:      a real photo replaces a placeholder under the same file name
                wir/ollie.png has a lot of empty space above the dog. that keeps the dog
                small and low on a computer. phones show wir/ollie_phone.png instead,
                the same drawing without the empty space (PHONE in build.py).
-               on a phone: a dish picture opens right under the dish name,
+               on a phone: a dish picture sits right under the dish name,
                and the description lies on top of the picture.
                the <3 pictures and the first-page picture do not open inside the text:
                on a phone too they sit in the middle of the screen ("mid" in style.css).
@@ -61,12 +67,15 @@ old copies:    a browser keeps style.css and the scripts for a while and may go 
                a page that is open already still needs one reload to get the new page.
 
 the try-menu:  the lines at the bottom right ("menu", "menu case", "text", "size" and "image")
-               are only for trying things out. all of it is in one file, site/try.js,
-               and every page has one line that loads it.
-               the font choice is kept in the browser and also written behind the links
-               (like karte/#menu=play&text=sans), because some browsers keep nothing
-               between pages that are opened from a folder.
-               to switch it off: set TRY = False at the top of build.py and run it again.
+               are only for trying things out. they only appear when the address ends in
+               #try (ollies.berlin/#try). without it there is no menu at all, and nothing
+               that was picked earlier changes the page: a visitor always sees what
+               build.py says.
+               all of it is in one file, site/try.js, and every page has one line that loads it.
+               while the menu is on, the picks are kept in the browser and also written
+               behind the links (like karte/#try&text=mono), so the menu and the picks stay
+               while you click from page to page. to leave: open the site without #try.
+               to remove it for good: set TRY = False at the top of build.py and run it again.
                every page then shows what build.py says:
                  - pictures: START_SHOWN and WIR_SHOWN ("" = no picture), DISH_SHOWN
                  - fonts: MENU_FONT (first line) and TEXT_FONT (all other text) at the top
@@ -79,6 +88,8 @@ the try-menu:  the lines at the bottom right ("menu", "menu case", "text", "size
                  - size: SIZE at the top of build.py. 2 = what a visitor sees now ("+2" in the
                    try-menu). 0 = the first, smaller size. 4 = another 2pt bigger.
                    line heights and margins grow with it.
+                   WIDE_PHONE can give phones from 402px wide another size (3 = "+3").
+                   0 = no, every phone gets SIZE (now).
                after that try.js can be deleted.
 
 prefetch:      site/prefetch.js quietly fetches the other pages, so the next click is instant.
@@ -94,4 +105,10 @@ prefetch:      site/prefetch.js quietly fetches the other pages, so the next cli
 
 links:         links go to the folder (karte/, wir/, ../), not to its index.html.
                every web server shows the index.html of a folder by itself.
+the <3 pages:  one line per person in HERZ at the top of build.py: file name, name, link,
+               a line of text, the words shown for the link.
+               with a picture site/<3/<file name>.jpg the page shows the picture in the middle,
+               with the link on it. without a picture the link is a line under the text.
+               on a narrow phone the list starts a little left of the <3, just far enough
+               that the longest name stays on one line (HERZ_STYLE in build.py).
 the <3 folder: is really called "<3", like on the old site. windows cannot unpack that name.

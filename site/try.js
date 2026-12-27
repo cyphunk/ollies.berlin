@@ -1,6 +1,8 @@
 (function () {
   var html = document.documentElement;
 
+  if (!/(^#|&)try(&|$)/.test(location.hash)) return;
+
   function get(key) { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } }
   function set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
@@ -30,17 +32,15 @@
   showLook();
 
   function picksIntoLinks() {
-    var picks = [];
-    for (var k in allowed) if (pick[k] != normal[k]) picks.push(k + '=' + pick[k]);
-    var tail = picks.length ? '#' + picks.join('&') : '';
+    var tail = '#try';
+    for (var k in allowed) if (pick[k] != normal[k]) tail += '&' + k + '=' + pick[k];
     var links = document.querySelectorAll('a[href]');
     for (var n = 0; n < links.length; n++) {
       var a = links[n], href = a.getAttribute('href');
       if (/^(https?:|mailto:|tel:|#)/.test(href)) continue;
       a.setAttribute('href', href.replace(/#.*$/, '') + tail);
     }
-    var dish = location.hash && location.hash.indexOf('=') < 0;
-    if (!dish) try { history.replaceState(null, '', location.pathname + location.search + tail); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search + tail); } catch (e) {}
   }
 
   function choose(k, v) { pick[k] = v; set('ollies_pick_' + k, v); showLook(); picksIntoLinks(); }

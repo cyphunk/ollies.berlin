@@ -52,6 +52,7 @@ i { visibility: hidden; white-space: pre; }
 .sub { position: relative; z-index: 1; white-space: nowrap; }
 .sub a { text-decoration: underline line-through; }
 .sub a, .sub u, .note span, .back { background: #fdfcfa; }
+.note a { text-decoration: underline; }
 .note { display: inline-block; max-width: 100%; white-space: normal; vertical-align: top; }
 
 .pic { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1; }
