@@ -75,7 +75,7 @@ HERZ = [
     ("daniella_rosenblat", "Daniella Rosenblat", "https://www.instagram.com/__maadani__/",
      "Fotografie.", "@__maadani__"),
     ("tabea_bruns", "Tabea Bruns", "https://www.instagram.com/tabeardesign",
-     "Fotografie.", "@tabeardesign"),
+     "Ein Foto.", "@tabeardesign"),
 ]
 
 WIR = [
