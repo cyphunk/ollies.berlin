@@ -1,6 +1,6 @@
 var MENU = [
   "./",
-  "karte/",
+  "menu/",
   "wir/",
   "%3C3/",
   "innen.jpg",
@@ -8,15 +8,15 @@ var MENU = [
 ];
 
 var KARTE = [
-  "karte/rinderbacken_2.jpg",
-  "karte/schweinenacken.jpg",
-  "karte/backfisch_3.jpg",
-  "karte/veganes_cheesesteak_2.jpg",
-  "karte/haehnchenkroketten.jpg",
-  "karte/rosenkohl.jpg",
-  "karte/kartoffelgratin.jpg",
-  "karte/hausgemachte_pickles.jpg",
-  "karte/layali_beirut.jpg"
+  "menu/rinderbacken_2.jpg",
+  "menu/schweinenacken.jpg",
+  "menu/backfisch_3.jpg",
+  "menu/veganes_cheesesteak_2.jpg",
+  "menu/haehnchenkroketten.jpg",
+  "menu/rosenkohl.jpg",
+  "menu/kartoffelgratin.jpg",
+  "menu/hausgemachte_pickles.jpg",
+  "menu/layali_beirut.jpg"
 ];
 
 var HERZ = [

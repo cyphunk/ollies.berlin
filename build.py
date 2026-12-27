@@ -186,7 +186,7 @@ HERZ_STYLE = """
 """
 
 
-WORDS = [("ollie's", ""), ("menu", "karte"), ("wir", "wir"), ("<3", "<3")]
+WORDS = [("ollie's", ""), ("menu", "menu"), ("wir", "wir"), ("<3", "<3")]
 
 
 def first_line(open_word, up, home=False):
@@ -279,7 +279,9 @@ def forward(path, to, face, label):
 </body>
 </html>
 """
-    with open(os.path.join(SITE, path), "w", encoding="utf-8") as f:
+    full = os.path.join(SITE, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
         f.write(html)
 
 
@@ -400,7 +402,7 @@ def write_prefetch():
         if name:
             if photo:
                 shown = DISH_SHOWN.get(name, name + ".jpg")
-                karte.append("karte/" + (shown[:-4] + ".jpg" if shown.endswith(".mp4") else shown))
+                karte.append("menu/" + (shown[:-4] + ".jpg" if shown.endswith(".mp4") else shown))
 
     herz = []
     for name, *_ in HERZ:
@@ -422,11 +424,12 @@ def build():
          about="Ollie's, Sandwiches in Prenzlauer Berg. Schönhauser Allee 56, 10437 Berlin. "
                "Dienstag bis Freitag 11 bis 17 Uhr, Samstag 11 bis 18 Uhr.")
 
-    page("karte/index.html", "(===)", "menu", under("menu", dish_list(KARTE)), style=KARTE_STYLE)
+    page("menu/index.html", "(===)", "menu", under("menu", dish_list(KARTE)), style=KARTE_STYLE)
+    forward("karte/index.html", "../menu/", "(===)", "Menu")
     for name, label, text, photo, face in KARTE:
         if name:
-            forward(f"karte/{name}.html", f"./#{name}", face, label)
-    forward("karteflat.html", "karte/", "(===)", "Menu")
+            forward(f"karte/{name}.html", f"../menu/#{name}", face, label)
+    forward("karteflat.html", "menu/", "(===)", "Menu")
 
     empty_line = "<br>\n<br>\n"
     story = empty_line.join(escape(paragraph, quote=False) for paragraph in WIR)
