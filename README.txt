@@ -15,8 +15,8 @@ style:         change site/style.css directly. build.py never touches it.
 the karte:     all dishes are on one page, menu/, written once for phone and computer.
                its word in the top line and its folder are both "menu" (WORDS at the top of
                build.py: the word, then the folder). the folder was called karte/ until
-               27 Dec 2026. what is left in site/karte/ are small pages that only send a
-               visitor on to menu/, so old links still work.
+               27 Dec 2026. nothing is left at the old addresses (karte/, the single dish
+               pages, karteflat.html): they show "not found".
                on a phone (screen up to 600px wide) it is a plain list to scroll: every dish
                with its description on top of its picture, one under the other, nothing to tap.
                on a computer (wider than 600px) it folds: a click on a dish opens its
@@ -30,8 +30,7 @@ the karte:     all dishes are on one page, menu/, written once for phone and com
                edge of a low window glides into view (a browser set to "reduce motion" jumps
                there instead). this is the only movement on the site. on a phone the file is
                loaded too but has nothing to do. build.py never touches karte.js.
-               on a phone menu/#backfisch jumps to the backfisch. the old addresses
-               (karte/, karte/backfisch.html, karteflat.html) only send the visitor on to it.
+               on a phone menu/#backfisch jumps to the backfisch.
                a dish in NO_PHOTO_YET has no picture on a phone and the empty placeholder
                on a computer.
 scrolling:     on a phone the room for each square dish picture is kept free before the

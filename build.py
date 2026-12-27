@@ -265,26 +265,6 @@ def dish_list(items):
     return '<div class="sub">\n' + "\n".join(out) + "\n</div>"
 
 
-def forward(path, to, face, label):
-    html = f"""<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url={to}">
-<link rel="canonical" href="{to.split("#")[0]}">
-<title>{escape(face, quote=False)}</title>
-</head>
-<body>
-<a href="{to}">{escape(label)}</a>
-</body>
-</html>
-"""
-    full = os.path.join(SITE, path)
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    with open(full, "w", encoding="utf-8") as f:
-        f.write(html)
-
-
 def choice(pics, shown, mid=False):
     img = ""
     if shown and shown in PHONE:
@@ -425,11 +405,6 @@ def build():
                "Dienstag bis Freitag 11 bis 17 Uhr, Samstag 11 bis 18 Uhr.")
 
     page("menu/index.html", "(===)", "menu", under("menu", dish_list(KARTE)), style=KARTE_STYLE)
-    forward("karte/index.html", "../menu/", "(===)", "Menu")
-    for name, label, text, photo, face in KARTE:
-        if name:
-            forward(f"karte/{name}.html", f"../menu/#{name}", face, label)
-    forward("karteflat.html", "menu/", "(===)", "Menu")
 
     empty_line = "<br>\n<br>\n"
     story = empty_line.join(escape(paragraph, quote=False) for paragraph in WIR)
